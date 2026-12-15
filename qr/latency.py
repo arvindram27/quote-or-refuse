@@ -22,9 +22,11 @@ SYSTEM_DRAFT = (
     "If supported, return exactly three claims and set refusal to null. "
     "Each claim is an object with keys sentence and quote. Write one factual sentence "
     "that helps answer the question and a nonempty verbatim quote from a single chunk "
-    "that supports that sentence. Use distinct source chunks when the question asks for it. "
+    "that supports that sentence. Several claims may quote the same chunk. "
+    "Use distinct chunks only when the question asks for a distinct chunk per claim. "
     "If the evidence cannot support the requested answer, set claims to [] and refusal "
-    "to a nonempty string explaining what evidence is missing. Never invent a claim or quote."
+    "to a nonempty string explaining what evidence is missing. "
+    "Never refuse because of how many chunks there are. Never invent a claim or quote."
 )
 FIXTURES = [
     {
