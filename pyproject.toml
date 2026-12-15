@@ -1,6 +1,25 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotecheck"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.setuptools]
+packages = ["quotecheck"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py313"
+
+[tool.ruff.lint.per-file-ignores]
+"quotecheck/core.py" = ["SIM905"]
+
+[tool.ruff.format]
+exclude = ["quotecheck/core.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
