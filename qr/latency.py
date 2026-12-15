@@ -8,8 +8,11 @@ import os
 import time
 import urllib.error
 import urllib.request
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
+
+from qr.prices import nonnegative_decimal
+from qr.prices import prices_for as _prices_for
 
 BASE_URL = "https://api.tokenfactory.nebius.com/v1"
 DEFAULT_MODEL = "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B"
@@ -69,28 +72,14 @@ def request(path, key, body=None):
     return urllib.request.build_opener(NoRedirect).open(req, timeout=60)
 
 
-def nonnegative_decimal(value):
-    try:
-        number = Decimal(str(value))
-    except InvalidOperation:
-        raise ValueError("Prices and budget must be finite nonnegative numbers.") from None
-    if not number.is_finite() or number < 0:
-        raise ValueError("Prices and budget must be finite nonnegative numbers.")
-    return number
-
-
 def prices_for(models):
-    try:
-        entries = json.loads(os.environ.get("QR_PRICE_JSON", "{}"))
-        return {
-            model: tuple(nonnegative_decimal(entries[model][kind]) for kind in ("input", "output"))
-            for model in models
-        }
-    except (TypeError, KeyError, ValueError):
-        raise ValueError("Set valid input and output rates in QR_PRICE_JSON for all models.") from None
+    """Return per-model rates from qr.prices, or None when a model is unpriced."""
+    return _prices_for(models)
 
 
 def cost(price, tokens_in, tokens_out):
+    if price is None:
+        return None
     return (price[0] * tokens_in + price[1] * tokens_out) / 1_000_000
 
 
@@ -232,11 +221,12 @@ def benchmark(args):
         prompt = prompts[index]
         messages = draft_messages(prompt)
         projected = cost(prices[model], estimated_input(messages), args.max_tokens)
-        if spent + projected > budget:
+        if projected is not None and spent + projected > budget:
             raise ValueError("Projected spend would exceed --max-cost-usd; no further calls made.")
         record, tokens_in, content = stream_draft(model, messages, args.max_tokens, key)
         estimated = cost(prices[model], tokens_in, record["output_tokens"])
-        spent += estimated
+        if estimated is not None:
+            spent += estimated
         try:
             draft = json.loads(content)
             parsed = True
@@ -246,7 +236,7 @@ def benchmark(args):
             model=model,
             prompt_index=index,
             repeat=repeat,
-            est_cost_usd=float(estimated),
+            est_cost_usd=None if estimated is None else float(estimated),
             content_empty=not content.strip(),
             json_parsed=parsed,
             draft_valid=parsed and valid_draft(draft, prompt, index),
@@ -255,7 +245,10 @@ def benchmark(args):
         write_json(args.out, baseline)
         if spent > budget:
             raise ValueError("Reported usage exceeded the projected budget; no further calls made.")
-    print(f"Recorded {len(records)} calls; estimated spend: USD {spent:.8f}")
+    if any(price is None for price in prices.values()):
+        print(f"Recorded {len(records)} calls; estimated spend: unknown (missing price).")
+    else:
+        print(f"Recorded {len(records)} calls; estimated spend: USD {spent:.8f}")
 
 
 def derive(source, destination):

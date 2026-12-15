@@ -23,7 +23,10 @@ def list_models(key, candidates, request, write_json):
         print(f"{model}: {'FOUND' if model in ids else 'MISSING'}")
 
 
-def smoke(args, runtime, candidates):
+def smoke(args, runtime, candidates, price_book=None):
+    if price_book is None:
+        from qr import prices as price_book
+
     if args.max_tokens != 16:
         raise ValueError("--smoke requires --max-tokens 16.")
     if SMOKE_MARKER.exists() and not args.force:
@@ -36,10 +39,15 @@ def smoke(args, runtime, candidates):
     confirmed = [model for model in candidates if model in ids]
     if not confirmed:
         raise ValueError("None of the four candidate models is confirmed.")
-    rates = runtime.prices_for(confirmed)
+    rates = price_book.prices_for(confirmed)
     messages = [{"role": "user", "content": "Reply with the single word OK."}]
     tokens_in_est = runtime.estimated_input(messages)
-    model = min(confirmed, key=lambda m: runtime.cost(rates[m], tokens_in_est, 16))
+    priced = [model for model in confirmed if rates[model] is not None]
+    model = (
+        min(priced, key=lambda m: runtime.cost(rates[m], tokens_in_est, 16))
+        if priced
+        else confirmed[0]
+    )
     key = runtime.provider_key()
     SMOKE_MARKER.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -54,13 +62,14 @@ def smoke(args, runtime, candidates):
     elapsed_ms = (time.perf_counter() - started) * 1000
     in_tokens, out_tokens = runtime.usage_counts(result.get("usage"))
     estimated = runtime.cost(rates[model], in_tokens, out_tokens)
+    cost_text = "unknown" if estimated is None else f"{estimated:.8f}"
     print(f"tokens_in={in_tokens} tokens_out={out_tokens} elapsed_ms={elapsed_ms:.3f} "
-          f"est_cost_usd={estimated:.8f}")
+          f"est_cost_usd={cost_text}")
 
 
 def main():
     sys.path.insert(0, str(ROOT))
-    from qr import latency
+    from qr import latency, prices
 
     candidates = (
         latency.DEFAULT_MODEL,
@@ -82,7 +91,7 @@ def main():
         if args.list_models:
             list_models(latency.provider_key(), candidates, latency.request, latency.write_json)
         else:
-            smoke(args, latency, candidates)
+            smoke(args, latency, candidates, prices)
     except urllib.error.HTTPError as exc:
         parser.exit(1, f"Refused: provider returned HTTP {exc.code}.\n")
     except (OSError, KeyError, TypeError, AttributeError, json.JSONDecodeError):

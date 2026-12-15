@@ -6,12 +6,14 @@ Use Nebius Token Factory for explicit live runs. The initial configured model is
 `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B`; catalogue availability has not been checked.
 Export the variables from `.env.example` in the shell; the commands do not load `.env`.
 List IDs with `python scripts/check_provider.py --provider nebius --list-models`.
-For paid calls, export `QR_PRICE_JSON` as an object keyed by exact model ID, with
-`input` and `output` prices in USD per million tokens. Use verified, uncached rates;
-the commands do not fetch prices. `--smoke` requires rates for each of the four
-candidate models that the saved list confirms, picks the cheapest for the fixed
-16-token request, and records the attempt locally before sending it. A second
-attempt requires `--force`, even if the first request failed.
+List prices in USD per million input and output tokens are built into `qr/prices.py`
+from `https://tokenfactory.nebius.com/model-catalog.md`, read on 2026-12-15. The
+commands do not fetch prices at runtime. `QR_PRICE_JSON` optionally overrides the
+table with an object keyed by exact model ID and `input` and `output` rates; it is
+not required. A model without a rate still runs, but its cost is reported as
+unknown. `--smoke` picks the cheapest priced candidate for the fixed 16-token
+request and records the attempt locally before sending it. A second attempt
+requires `--force`, even if the first request failed.
 
 ## Fireworks plan and trial
 
