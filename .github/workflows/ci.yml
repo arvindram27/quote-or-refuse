@@ -1,0 +1,21 @@
+name: CI
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUFF_NO_CACHE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install ruff==0.17.7 pytest==9.2.0
+      - run: ruff check .
+      - run: pytest -q
+      - run: pytest -q -k 'test_no_secrets_scan or test_corpus_has_only_known_examples'
