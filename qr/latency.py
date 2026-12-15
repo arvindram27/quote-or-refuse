@@ -157,7 +157,7 @@ def valid_draft(draft, prompt, index):
     return index != 1 or any(len(set(choice)) == 3 for choice in itertools.product(*matches))
 
 
-def stream_draft(model, messages, max_tokens, key):
+def stream_draft(model, messages, max_tokens, key, extra_json=None):
     body = {
         "model": model,
         "messages": messages,
@@ -165,6 +165,8 @@ def stream_draft(model, messages, max_tokens, key):
         "stream": True,
         "stream_options": {"include_usage": True},
     }
+    if extra_json is not None:
+        body.update(extra_json)
     content = []
     first = usage = finish_reason = None
     start = time.perf_counter()
@@ -223,7 +225,9 @@ def benchmark(args):
         projected = cost(prices[model], estimated_input(messages), args.max_tokens)
         if projected is not None and spent + projected > budget:
             raise ValueError("Projected spend would exceed --max-cost-usd; no further calls made.")
-        record, tokens_in, content = stream_draft(model, messages, args.max_tokens, key)
+        record, tokens_in, content = stream_draft(
+            model, messages, args.max_tokens, key, args.extra_json
+        )
         estimated = cost(prices[model], tokens_in, record["output_tokens"])
         if estimated is not None:
             spent += estimated
@@ -240,6 +244,9 @@ def benchmark(args):
             content_empty=not content.strip(),
             json_parsed=parsed,
             draft_valid=parsed and valid_draft(draft, prompt, index),
+            extra_json=args.extra_json,
+            content=content,
+            draft=draft,
         )
         records.append(record)
         write_json(args.out, baseline)
@@ -308,6 +315,16 @@ def derive(source, destination):
     destination.write_text(config_text(low, high, default, cap, source), encoding="utf-8")
 
 
+def json_object(text):
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise argparse.ArgumentTypeError(f"invalid JSON: {exc.msg}") from None
+    if not isinstance(value, dict):
+        raise argparse.ArgumentTypeError("must be a JSON object")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", nargs="+", default=[os.getenv("QR_MODEL", DEFAULT_MODEL)])
@@ -316,6 +333,7 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=os.getenv("QR_DRAFT_MAX_TOKENS", "260"))
     parser.add_argument("--out", type=Path, default=Path("docs/latency_baseline.json"))
     parser.add_argument("--max-cost-usd")
+    parser.add_argument("--extra-json", type=json_object)
     parser.add_argument("--derive", action="store_true")
     parser.add_argument("--in", dest="source", type=Path)
     parser.add_argument("--write", type=Path)
@@ -331,8 +349,10 @@ def main():
             benchmark(args)
     except urllib.error.HTTPError as exc:
         parser.exit(1, f"Refused: provider returned HTTP {exc.code}.\n")
-    except (OSError, TypeError, AttributeError, OverflowError, json.JSONDecodeError):
-        parser.exit(1, "Refused: a file or provider response could not be read or written.\n")
+    except (OSError, TypeError, AttributeError, OverflowError, json.JSONDecodeError) as exc:
+        if os.getenv("QR_DEBUG") == "1":
+            raise
+        parser.exit(1, f"Refused: {type(exc).__name__}: {exc}\n")
     except ValueError as exc:
         parser.exit(1, f"Refused: {exc}\n")
 
