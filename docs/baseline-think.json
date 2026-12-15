@@ -1,0 +1,513 @@
+{
+  "models": [
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+    "openai/gpt-oss-120b",
+    "moonshotai/Kimi-K3.1-Pro"
+  ],
+  "draft_max_tokens": 260,
+  "records": [
+    {
+      "ttft_ms": 1023.7008000003698,
+      "output_tokens": 260,
+      "wall_ms": 1648.356199999398,
+      "tokens_per_second": 157.7328977802825,
+      "finish_reason": "length",
+      "hit_token_ceiling": true,
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "prompt_index": 0,
+      "repeat": 1,
+      "est_cost_usd": 7.47e-05,
+      "content_empty": true,
+      "json_parsed": false,
+      "draft_valid": false,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "",
+      "draft": null
+    },
+    {
+      "ttft_ms": 909.8045999999158,
+      "output_tokens": 260,
+      "wall_ms": 1586.3915000009001,
+      "tokens_per_second": 163.89396942674773,
+      "finish_reason": "length",
+      "hit_token_ceiling": true,
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "prompt_index": 0,
+      "repeat": 2,
+      "est_cost_usd": 7.47e-05,
+      "content_empty": true,
+      "json_parsed": false,
+      "draft_valid": false,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "",
+      "draft": null
+    },
+    {
+      "ttft_ms": 858.5160000002361,
+      "output_tokens": 260,
+      "wall_ms": 1665.4850999984774,
+      "tokens_per_second": 156.11067310073065,
+      "finish_reason": "length",
+      "hit_token_ceiling": true,
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "prompt_index": 1,
+      "repeat": 1,
+      "est_cost_usd": 7.566e-05,
+      "content_empty": true,
+      "json_parsed": false,
+      "draft_valid": false,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "",
+      "draft": null
+    },
+    {
+      "ttft_ms": 785.3598000001512,
+      "output_tokens": 260,
+      "wall_ms": 1502.851199998986,
+      "tokens_per_second": 173.00448640569036,
+      "finish_reason": "length",
+      "hit_token_ceiling": true,
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "prompt_index": 1,
+      "repeat": 2,
+      "est_cost_usd": 7.566e-05,
+      "content_empty": true,
+      "json_parsed": false,
+      "draft_valid": false,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "",
+      "draft": null
+    },
+    {
+      "ttft_ms": 863.9250000014727,
+      "output_tokens": 218,
+      "wall_ms": 1479.4675999983156,
+      "tokens_per_second": 147.35030358234826,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "prompt_index": 2,
+      "repeat": 1,
+      "est_cost_usd": 6.396e-05,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "\n{\"claims\":[],\"refusal\":\"The provided chunk does not mention any temperature data.\"}",
+      "draft": {
+        "claims": [],
+        "refusal": "The provided chunk does not mention any temperature data."
+      }
+    },
+    {
+      "ttft_ms": 917.31499999878,
+      "output_tokens": 260,
+      "wall_ms": 1578.3437999998569,
+      "tokens_per_second": 164.72963621742207,
+      "finish_reason": "length",
+      "hit_token_ceiling": true,
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "prompt_index": 2,
+      "repeat": 2,
+      "est_cost_usd": 7.404e-05,
+      "content_empty": true,
+      "json_parsed": false,
+      "draft_valid": false,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "",
+      "draft": null
+    },
+    {
+      "ttft_ms": 771.7819000026793,
+      "output_tokens": 207,
+      "wall_ms": 1307.2343999992881,
+      "tokens_per_second": 158.34956607637676,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "openai/gpt-oss-120b",
+      "prompt_index": 0,
+      "repeat": 1,
+      "est_cost_usd": 0.0001626,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[{\"sentence\":\"The venue printed 60 tickets.\",\"quote\":\"The venue printed 60 tickets.\"},{\"sentence\":\"It sold 42 tickets.\",\"quote\":\"It sold 42 tickets.\"},{\"sentence\":\"Exactly 18 tickets remained.\",\"quote\":\"Exactly 18 tickets remained.\"}],\"refusal\":null}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The venue printed 60 tickets.",
+            "quote": "The venue printed 60 tickets."
+          },
+          {
+            "sentence": "It sold 42 tickets.",
+            "quote": "It sold 42 tickets."
+          },
+          {
+            "sentence": "Exactly 18 tickets remained.",
+            "quote": "Exactly 18 tickets remained."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 691.2389000026451,
+      "output_tokens": 147,
+      "wall_ms": 1108.8377000014589,
+      "tokens_per_second": 132.57125005743094,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "openai/gpt-oss-120b",
+      "prompt_index": 0,
+      "repeat": 2,
+      "est_cost_usd": 0.0001266,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[{\"sentence\":\"The venue printed 60 tickets.\",\"quote\":\"The venue printed 60 tickets.\"},{\"sentence\":\"It sold 42 tickets.\",\"quote\":\"It sold 42 tickets.\"},{\"sentence\":\"Exactly 18 tickets remained.\",\"quote\":\"Exactly 18 tickets remained.\"}],\"refusal\":null}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The venue printed 60 tickets.",
+            "quote": "The venue printed 60 tickets."
+          },
+          {
+            "sentence": "It sold 42 tickets.",
+            "quote": "It sold 42 tickets."
+          },
+          {
+            "sentence": "Exactly 18 tickets remained.",
+            "quote": "Exactly 18 tickets remained."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 875.485700002173,
+      "output_tokens": 149,
+      "wall_ms": 1117.6607000015792,
+      "tokens_per_second": 133.31416233906182,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "openai/gpt-oss-120b",
+      "prompt_index": 1,
+      "repeat": 1,
+      "est_cost_usd": 0.00013065,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\n  \"claims\": [\n    {\n      \"sentence\": \"The Cedar team delivered a survey of the eastern trail.\",\n      \"quote\": \"The Cedar team delivered a survey of the eastern trail.\"\n    },\n    {\n      \"sentence\": \"The Maple team delivered a map of the irrigation channels.\",\n      \"quote\": \"The Maple team delivered a map of the irrigation channels.\"\n    },\n    {\n      \"sentence\": \"The Birch team delivered an inventory of the storage rooms.\",\n      \"quote\": \"The Birch team delivered an inventory of the storage rooms.\"\n    }\n  ],\n  \"refusal\": null\n}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The Cedar team delivered a survey of the eastern trail.",
+            "quote": "The Cedar team delivered a survey of the eastern trail."
+          },
+          {
+            "sentence": "The Maple team delivered a map of the irrigation channels.",
+            "quote": "The Maple team delivered a map of the irrigation channels."
+          },
+          {
+            "sentence": "The Birch team delivered an inventory of the storage rooms.",
+            "quote": "The Birch team delivered an inventory of the storage rooms."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 920.9391000003961,
+      "output_tokens": 143,
+      "wall_ms": 1190.7150000006368,
+      "tokens_per_second": 120.09590876063838,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "openai/gpt-oss-120b",
+      "prompt_index": 1,
+      "repeat": 2,
+      "est_cost_usd": 0.00012705,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\n  \"claims\": [\n    {\n      \"sentence\": \"The Cedar team delivered a survey of the eastern trail.\",\n      \"quote\": \"The Cedar team delivered a survey of the eastern trail.\"\n    },\n    {\n      \"sentence\": \"The Maple team delivered a map of the irrigation channels.\",\n      \"quote\": \"The Maple team delivered a map of the irrigation channels.\"\n    },\n    {\n      \"sentence\": \"The Birch team delivered an inventory of the storage rooms.\",\n      \"quote\": \"The Birch team delivered an inventory of the storage rooms.\"\n    }\n  ],\n  \"refusal\": null\n}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The Cedar team delivered a survey of the eastern trail.",
+            "quote": "The Cedar team delivered a survey of the eastern trail."
+          },
+          {
+            "sentence": "The Maple team delivered a map of the irrigation channels.",
+            "quote": "The Maple team delivered a map of the irrigation channels."
+          },
+          {
+            "sentence": "The Birch team delivered an inventory of the storage rooms.",
+            "quote": "The Birch team delivered an inventory of the storage rooms."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 753.1756999997015,
+      "output_tokens": 69,
+      "wall_ms": 924.4720999995479,
+      "tokens_per_second": 74.63719024082364,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "openai/gpt-oss-120b",
+      "prompt_index": 2,
+      "repeat": 1,
+      "est_cost_usd": 7.875e-05,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\": [], \"refusal\": \"The provided chunk does not contain any information about temperature at the field station, so the question cannot be answered with the available evidence.\"}",
+      "draft": {
+        "claims": [],
+        "refusal": "The provided chunk does not contain any information about temperature at the field station, so the question cannot be answered with the available evidence."
+      }
+    },
+    {
+      "ttft_ms": 747.5118999973347,
+      "output_tokens": 61,
+      "wall_ms": 953.204999997979,
+      "tokens_per_second": 63.99462864769838,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "openai/gpt-oss-120b",
+      "prompt_index": 2,
+      "repeat": 2,
+      "est_cost_usd": 7.395e-05,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\n  \"claims\": [],\n  \"refusal\": \"The provided chunk does not contain any information about the temperature at the field station at noon.\"\n}",
+      "draft": {
+        "claims": [],
+        "refusal": "The provided chunk does not contain any information about the temperature at the field station at noon."
+      }
+    },
+    {
+      "ttft_ms": 864.9608999985503,
+      "output_tokens": 214,
+      "wall_ms": 1942.208500000561,
+      "tokens_per_second": 110.183844834341,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "prompt_index": 0,
+      "repeat": 1,
+      "est_cost_usd": 0.002704,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[{\"sentence\":\"18 tickets remained.\",\"quote\":\"Exactly 18 tickets remained.\"},{\"sentence\":\"The venue printed 60 tickets.\",\"quote\":\"The venue printed 60 tickets.\"},{\"sentence\":\"It sold 42 tickets.\",\"quote\":\"It sold 42 tickets.\"}],\"refusal\":null}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "18 tickets remained.",
+            "quote": "Exactly 18 tickets remained."
+          },
+          {
+            "sentence": "The venue printed 60 tickets.",
+            "quote": "The venue printed 60 tickets."
+          },
+          {
+            "sentence": "It sold 42 tickets.",
+            "quote": "It sold 42 tickets."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 1022.7882999970461,
+      "output_tokens": 168,
+      "wall_ms": 1756.2996999986353,
+      "tokens_per_second": 95.65565603645581,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "prompt_index": 0,
+      "repeat": 2,
+      "est_cost_usd": 0.002244,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[{\"sentence\":\"The venue printed 60 tickets.\",\"quote\":\"The venue printed 60 tickets.\"},{\"sentence\":\"The venue sold 42 tickets.\",\"quote\":\"It sold 42 tickets.\"},{\"sentence\":\"Exactly 18 tickets remained.\",\"quote\":\"Exactly 18 tickets remained.\"}],\"refusal\":null}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The venue printed 60 tickets.",
+            "quote": "The venue printed 60 tickets."
+          },
+          {
+            "sentence": "The venue sold 42 tickets.",
+            "quote": "It sold 42 tickets."
+          },
+          {
+            "sentence": "Exactly 18 tickets remained.",
+            "quote": "Exactly 18 tickets remained."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 1109.059399997932,
+      "output_tokens": 127,
+      "wall_ms": 1324.6044000006805,
+      "tokens_per_second": 95.87768242347282,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "prompt_index": 1,
+      "repeat": 1,
+      "est_cost_usd": 0.001872,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[{\"sentence\":\"The Cedar team delivered a survey of the eastern trail.\",\"quote\":\"The Cedar team delivered a survey of the eastern trail.\"},{\"sentence\":\"The Maple team delivered a map of the irrigation channels.\",\"quote\":\"The Maple team delivered a map of the irrigation channels.\"},{\"sentence\":\"The Birch team delivered an inventory of the storage rooms.\",\"quote\":\"The Birch team delivered an inventory of the storage rooms.\"}],\"refusal\":null}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The Cedar team delivered a survey of the eastern trail.",
+            "quote": "The Cedar team delivered a survey of the eastern trail."
+          },
+          {
+            "sentence": "The Maple team delivered a map of the irrigation channels.",
+            "quote": "The Maple team delivered a map of the irrigation channels."
+          },
+          {
+            "sentence": "The Birch team delivered an inventory of the storage rooms.",
+            "quote": "The Birch team delivered an inventory of the storage rooms."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 909.9734000010358,
+      "output_tokens": 156,
+      "wall_ms": 1319.7767999990901,
+      "tokens_per_second": 118.2018050325688,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "prompt_index": 1,
+      "repeat": 2,
+      "est_cost_usd": 0.002162,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[{\"sentence\":\"The Cedar team delivered a survey of the eastern trail.\",\"quote\":\"The Cedar team delivered a survey of the eastern trail.\"},{\"sentence\":\"The Maple team delivered a map of the irrigation channels.\",\"quote\":\"The Maple team delivered a map of the irrigation channels.\"},{\"sentence\":\"The Birch team delivered an inventory of the storage rooms.\",\"quote\":\"The Birch team delivered an inventory of the storage rooms.\"}],\"refusal\":null}",
+      "draft": {
+        "claims": [
+          {
+            "sentence": "The Cedar team delivered a survey of the eastern trail.",
+            "quote": "The Cedar team delivered a survey of the eastern trail."
+          },
+          {
+            "sentence": "The Maple team delivered a map of the irrigation channels.",
+            "quote": "The Maple team delivered a map of the irrigation channels."
+          },
+          {
+            "sentence": "The Birch team delivered an inventory of the storage rooms.",
+            "quote": "The Birch team delivered an inventory of the storage rooms."
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "ttft_ms": 918.971999999485,
+      "output_tokens": 69,
+      "wall_ms": 1127.8203999972902,
+      "tokens_per_second": 61.17995382967517,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "prompt_index": 2,
+      "repeat": 1,
+      "est_cost_usd": 0.00124,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[],\"refusal\":\"The provided chunk says when the field station opened and how many visits it recorded in June, but it contains no information about the temperature at noon.\"}",
+      "draft": {
+        "claims": [],
+        "refusal": "The provided chunk says when the field station opened and how many visits it recorded in June, but it contains no information about the temperature at noon."
+      }
+    },
+    {
+      "ttft_ms": 1224.808300001314,
+      "output_tokens": 60,
+      "wall_ms": 1430.2759999991395,
+      "tokens_per_second": 41.949945325263165,
+      "finish_reason": "stop",
+      "hit_token_ceiling": false,
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "prompt_index": 2,
+      "repeat": 2,
+      "est_cost_usd": 0.00115,
+      "content_empty": false,
+      "json_parsed": true,
+      "draft_valid": true,
+      "extra_json": {
+        "reasoning_effort": "low"
+      },
+      "content": "{\"claims\":[],\"refusal\":\"The provided information does not mention the temperature at the field station at noon.\"}",
+      "draft": {
+        "claims": [],
+        "refusal": "The provided information does not mention the temperature at the field station at noon."
+      }
+    }
+  ]
+}
