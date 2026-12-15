@@ -49,3 +49,4 @@ rounded up and ties adjusted to preserve ordering. Derivation requires at least
 18 records and valid coverage of all three prompts for every declared model.
 - 2026-12-16: Pinned FastAPI corpus at commit fa942656050bc6f5db4b0191f8edb54cabc8a7af0: 159 pages, 2399 chunks, index build 120.195 ms.
 2026-12-16: pip install -e . succeeds in a clean py -3.13 venv (.venv-pkg). Importing quotecheck leaves sys.modules['qr'] as None and verify returns ok on a clean claim, so the check is usable with nothing but the package.
+2026-12-16: first live answers. Pipeline works end to end at budget 5000ms: 3 answers, 7 claims, 7 verified, 0 dropped, total $0.00081. At the derived default 1227ms and at high 1945ms every draft call timed out with tokens_in 0, because the harness measured streaming wall time while the pipeline calls without streaming. The three budget stops must be re-derived from non-streaming latency.
