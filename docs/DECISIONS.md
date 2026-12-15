@@ -47,3 +47,4 @@ qr/config.py`. `LOW_MS`, `DEFAULT_MS`, and `HIGH_MS` are based on the 10th, 50th
 and 95th percentiles of valid, uncapped wall times across models; the values are
 rounded up and ties adjusted to preserve ordering. Derivation requires at least
 18 records and valid coverage of all three prompts for every declared model.
+- 2026-12-16: Pinned FastAPI corpus at commit fa942656050bc6f5db4b0191f8edb54cabc8a7af0: 159 pages, 2399 chunks, index build 120.195 ms.

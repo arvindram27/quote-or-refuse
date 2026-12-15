@@ -33,7 +33,7 @@ def test_chunk_ids_are_stable():
         assert chunk.raw in raw_page
         if raw_page.count(chunk.raw) == 1:
             offset = raw_page.find(chunk.raw)
-            expected = hashlib.sha1(f"{chunk.page_path}:{offset}".encode("utf-8")).hexdigest()[:16]
+            expected = hashlib.sha1(f"{chunk.page_path}:{offset}".encode()).hexdigest()[:16]
             assert chunk.chunk_id == expected
     text = "First paragraph.\n\nSecond paragraph."
     assert chunk_page("demo.md", text) == chunk_page("demo.md", text)
@@ -80,3 +80,10 @@ def test_frontmatter_and_fences_removed_from_index_text():
     titles = {chunk.page_path: chunk.page_title for chunk in corpus.chunks}
     assert titles["04_code_and_quotes.md"] == "Field Station Notes"
     assert titles["03_cedar.md"] == "Cedar Survey"
+
+
+def test_load_counts_match_snapshot():
+    corpus = load_corpus(ROOT / "corpus")
+    assert len(corpus.pages) == 159
+    assert 900 <= len(corpus.chunks) <= 2400
+    assert len({chunk.chunk_id for chunk in corpus.chunks}) == len(corpus.chunks)
