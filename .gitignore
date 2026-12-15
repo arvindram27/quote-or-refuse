@@ -4,3 +4,4 @@ __pycache__/
 /docs/models.json
 /docs/latency_baseline.json
 .qr-empty-*/
+.venv-pkg/

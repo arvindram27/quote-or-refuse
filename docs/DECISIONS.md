@@ -48,3 +48,4 @@ and 95th percentiles of valid, uncapped wall times across models; the values are
 rounded up and ties adjusted to preserve ordering. Derivation requires at least
 18 records and valid coverage of all three prompts for every declared model.
 - 2026-12-16: Pinned FastAPI corpus at commit fa942656050bc6f5db4b0191f8edb54cabc8a7af0: 159 pages, 2399 chunks, index build 120.195 ms.
+2026-12-16: pip install -e . succeeds in a clean py -3.13 venv (.venv-pkg). Importing quotecheck leaves sys.modules['qr'] as None and verify returns ok on a clean claim, so the check is usable with nothing but the package.
