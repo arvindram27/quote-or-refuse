@@ -13,11 +13,17 @@ SOURCE_URL = "https://tokenfactory.nebius.com/model-catalog.md"
 READ_DATE = "2026-12-15"
 
 PRICES = {
+    # https://tokenfactory.nebius.com/model-catalog.md (read 2026-12-15)
     "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B": {"input": 0.06, "output": 0.24},
+    # https://tokenfactory.nebius.com/model-catalog.md (read 2026-12-15)
     "Qwen/Qwen3-30B-A3B-Instruct-2507": {"input": 0.10, "output": 0.30},
+    # https://tokenfactory.nebius.com/model-catalog.md (read 2026-12-15)
     "zai-org/GLM-5.3-Flash": {"input": 0.15, "output": 0.50},
+    # https://tokenfactory.nebius.com/model-catalog.md (read 2026-12-15)
     "openai/gpt-oss-120b": {"input": 0.15, "output": 0.60},
+    # https://tokenfactory.nebius.com/model-catalog.md (read 2026-12-15)
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": {"input": 0.30, "output": 1.20},
+    # https://tokenfactory.nebius.com/model-catalog.md (read 2026-12-15)
     "moonshotai/Kimi-K3.1-Pro": {"input": 2.00, "output": 10.00},
 }
 
@@ -65,3 +71,9 @@ def prices_for(models):
             else tuple(nonnegative_decimal(entry[kind]) for kind in ("input", "output"))
         )
     return rates
+
+
+def cost(model: str, tokens_in: int, tokens_out: int) -> float:
+    """Estimate cost at the pinned list price; fail closed on unknown models."""
+    rate = PRICES[model]
+    return (rate["input"] * tokens_in + rate["output"] * tokens_out) / 1_000_000
