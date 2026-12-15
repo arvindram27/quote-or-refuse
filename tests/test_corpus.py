@@ -85,5 +85,5 @@ def test_frontmatter_and_fences_removed_from_index_text():
 def test_load_counts_match_snapshot():
     corpus = load_corpus(ROOT / "corpus")
     assert len(corpus.pages) == 159
-    assert 900 <= len(corpus.chunks) <= 2400
+    assert len(corpus.chunks) == 2399
     assert len({chunk.chunk_id for chunk in corpus.chunks}) == len(corpus.chunks)

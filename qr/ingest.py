@@ -8,9 +8,9 @@ from qr.corpus import CorpusEmpty, load_corpus
 from qr.index import BM25Index
 
 SAMPLE_QUERIES = (
-    "tidal locking keeps one face toward earth",
-    "waggle dance nectar distance",
-    "cedar team eastern trail survey",
+    "declare a query parameter with a default value",
+    "run the development server with uvicorn",
+    "dependencies with yield and cleanup",
 )
 
 
