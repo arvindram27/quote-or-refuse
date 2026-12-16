@@ -4,6 +4,8 @@ import argparse
 import asyncio
 import json
 import os
+import sys
+import time
 import urllib.error
 import urllib.request
 from decimal import Decimal
@@ -53,6 +55,7 @@ class _Nebius:
             method="POST",
         )
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+        started = time.monotonic()
         try:
             with opener.open(post, timeout=request.timeout_ms / 1000) as response:
                 data = json.load(response)
@@ -81,6 +84,7 @@ class _Nebius:
                 raise TypeError
         except (IndexError, KeyError, TypeError, ValueError):
             raise ProviderError("bad_json") from None
+        print(f"draft_ms={round((time.monotonic() - started) * 1000)}", file=sys.stderr)
         return Completion(finish_reason, content, tokens_in, tokens_out)
 
 
