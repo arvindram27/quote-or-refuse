@@ -12,22 +12,20 @@ from pathlib import Path
 from typing import Protocol
 
 import quotecheck
+from qr import config
 from qr.budget import (
-    DRAFT_CAPS,
-    DRAFT_SHARE,
     DRAFT_TAIL_MS,
     RENDER_MS,
-    REPAIR_SHARE,
     RETRIEVE_GUARD_MS,
     RETRIEVE_MS,
-    SAFETY_FACTOR,
     VERIFY_MS,
     VERIFY_TAIL_MS,
     Budget,
+    draft_cap_for_time,
+    draft_ceiling,
     draft_expected_ms,
-    draft_fits,
 )
-from qr.config import LOW_MS
+from qr.config import MIN_ANSWER_TOKENS_3
 from qr.corpus import CorpusEmpty
 from qr.errors import ProviderError
 from qr.prices import cost
@@ -56,7 +54,7 @@ def _commit() -> str:
 
 
 VERSION = {
-    "app": "0.4.2",
+    "app": "0.4.3",
     "commit": _commit(),
     "questions_sha256": hashlib.sha256(json.dumps(QUESTIONS).encode()).hexdigest(),
 }
@@ -139,13 +137,10 @@ def _claim(value) -> quotecheck.Claim:
     return quotecheck.Claim(*(value[key] for key in fields))
 
 
-def _decode(completion: Completion):
-    if completion.finish_reason != "stop":
+def validate_draft(body) -> list[quotecheck.Claim]:
+    if not isinstance(body, dict) or not isinstance(body.get("claims"), list):
         raise ProviderError("bad_json")
-    try:
-        return json.loads(completion.content)
-    except (TypeError, ValueError) as exc:
-        raise ProviderError("bad_json") from exc
+    return [_claim(value) for value in body["claims"]]
 
 
 class _StageTimeout(Exception):
@@ -156,8 +151,12 @@ async def answer(
     question: str, budget_ms: int, *, corpus, index, provider: Provider, clock=time.monotonic
 ) -> dict:
     budget = Budget(budget_ms, clock)
-    level = "L5"
+    level = budget.level()
+    ceiling = draft_ceiling(level)
+    envelope = config.ENVELOPE_TOKENS
+    retrieval_elapsed_ms = None
     spans = []
+    attempts: list[dict] = []
     usage = {
         "model": provider.model,
         "calls": 0,
@@ -177,20 +176,38 @@ async def answer(
 
     def render(claims: list[dict]) -> dict:
         counters["flagged_shown"] = sum(claim["flagged"] for claim in claims)
+        elapsed_ms = round(budget.elapsed_ms())
+        draft_attempts = [attempt for attempt in attempts if attempt["kind"] != "claim_repair"]
+        latest = draft_attempts[-1] if draft_attempts else {}
+        counters.update(
+            level=level,
+            level_ceiling=ceiling,
+            max_tokens=draft_attempts[0]["max_tokens"] if draft_attempts else None,
+            elapsed_ms=elapsed_ms,
+            retrieval_elapsed_ms=retrieval_elapsed_ms,
+            finish_reason=latest.get("finish_reason"),
+            draft_tokens=latest.get("draft_tokens"),
+            json_parsed=latest.get("json_parsed"),
+            attempts=attempts,
+            draft_attempts=draft_attempts,
+        )
         return {
             "question": question,
             "budget_ms": budget_ms,
             "level": level,
-            "elapsed_ms": round(budget.elapsed_ms()),
+            "elapsed_ms": elapsed_ms,
             "claims": claims,
             "counters": counters,
             "usage": usage,
             "version": dict(VERSION),
         }
 
-    def card(message: str, *, code=None, no_time=False, refused=True) -> dict:
+    def card(
+        message: str, *, code=None, no_time=False, refusal_reason="no_verified_claims"
+    ) -> dict:
         # Cards use the same envelope; neither the header nor suggestions count as claims.
-        counters["refused"] = refused
+        counters["refused"] = True
+        counters["refusal_reason"] = refusal_reason
         suggestions = []
         seen = set()
         for span in spans:
@@ -200,21 +217,83 @@ async def answer(
             seen.add(span["source"])
             if len(suggestions) == 3:
                 break
-        return render([_entry(message, reasons=() if code is None else (code,)), *suggestions])
+        result = render([_entry(message, reasons=() if code is None else (code,)), *suggestions])
+        result["spans"] = spans[:3]
+        return result
 
-    async def call(prompt, data, cap, timeout_ms):
-        request = Request(prompt, data, cap, timeout_ms)
-        usage["calls"] += 1
+    def rejected_draft(finish_reason):
+        if finish_reason == "length":
+            return card(
+                "draft hit its token cap",
+                code="budget_too_low_for_contract",
+                refusal_reason="budget_too_low_for_contract",
+            )
+        return card(
+            "draft did not return valid JSON",
+            code="draft_not_valid_json",
+            refusal_reason="draft_not_valid_json",
+        )
+
+    def contract_refusal(*, no_time=False):
+        return card(
+            "no time to answer" if no_time else "budget is too low for a three-claim answer",
+            code="no_time" if no_time else None,
+            no_time=no_time,
+            refusal_reason="budget_too_low_for_contract",
+        )
+
+    def deadline_refusal():
+        return card(
+            "the model call ran out of time",
+            code="deadline_exceeded",
+            no_time=True,
+            refusal_reason="deadline_exceeded",
+        )
+
+    async def call(prompt, data, *, kind):
+        if kind != "draft" and counters["repairs_used"]:
+            return None
         started = budget.elapsed_ms()
+        timeout_ms = budget_ms - started - DRAFT_TAIL_MS
+        cap = min(ceiling, draft_cap_for_time(timeout_ms))
+        if cap < envelope + MIN_ANSWER_TOKENS_3:
+            return None
+        request = Request(prompt, data, cap, timeout_ms)
+        attempt = {
+            "kind": kind,
+            "level": level,
+            "max_tokens": cap,
+            "finish_reason": None,
+            "draft_tokens": None,
+            "json_parsed": None,
+            "predicted_ms_at_cap": draft_expected_ms(cap),
+            "predicted_ms": None,
+            "latency_overrun": None,
+        }
+        attempts.append(attempt)
+        usage["calls"] += 1
+        if kind != "draft":
+            counters["repairs_used"] += 1
         try:
             async with asyncio.timeout(timeout_ms / 1000):
                 reply = await provider.complete(request)
         except TimeoutError:
             raise _StageTimeout from None
+        finally:
+            call_elapsed = budget.elapsed_ms() - started
+            attempt["elapsed_ms"] = round(call_elapsed, 3)
+        predicted_ms = draft_expected_ms(reply.tokens_out)
+        attempt.update(
+            finish_reason=reply.finish_reason,
+            draft_tokens=reply.tokens_out,
+            json_parsed=False,
+            predicted_ms=predicted_ms,
+            latency_overrun=call_elapsed > 1.15 * predicted_ms,
+        )
         usage["tokens_in"] += reply.tokens_in
         usage["tokens_out"] += reply.tokens_out
         usage["est_cost_usd"] = cost(provider.model, usage["tokens_in"], usage["tokens_out"])
-        if budget.elapsed_ms() - started > timeout_ms:
+        if call_elapsed > timeout_ms:
             raise _StageTimeout
         return reply
 
@@ -222,56 +301,54 @@ async def answer(
         if not corpus.pages:
             raise CorpusEmpty
         if not budget.fits(RETRIEVE_MS, RENDER_MS + RETRIEVE_GUARD_MS):
-            return card("no time to answer", no_time=True)
+            return contract_refusal(no_time=True)
+        retrieval_started = budget.elapsed_ms()
         chunks = [chunk for chunk, _ in index.search(question, k=4)]
         spans = [_span(chunk) for chunk in chunks]
+        retrieval_elapsed_ms = round(budget.elapsed_ms() - retrieval_started, 3)
     except CorpusEmpty:
         return card(insufficient)
 
-    expected = getattr(provider, "expected_draft_ms", LOW_MS)
-    level = budget.level(expected)
     if not spans:
         return card(insufficient)
-    if level == "L5":
-        return card("no time to answer", no_time=True)
+    if ceiling is None:
+        return card(
+            "draft envelope has not been measured", refusal_reason="draft_envelope_unmeasured"
+        )
 
     allowed = frozenset(span["source"] for span in spans)
     pages = {source: corpus.pages[source] for source in allowed if source in corpus.pages}
-    context = spans[:2] if level == "L4" else spans
-    data = {"question": question, "spans": context}
-    cap = DRAFT_CAPS[level]
-    limit = 1 if level == "L4" else 3 if level == "L3" else None
-
-    async def draft(max_tokens, instruction=""):
-        left = budget.left_ms()
-        if not draft_fits(left, draft_expected_ms(expected, max_tokens)):
-            raise _StageTimeout
-        timeout = min(left * DRAFT_SHARE * SAFETY_FACTOR, left - DRAFT_TAIL_MS)
-        return await call(DRAFT_PROMPT + instruction, data, max_tokens, timeout)
-
-    truncated = False
-    try:
-        reply = await draft(cap, " Return one claim instead." if level == "L4" else "")
-        if reply.finish_reason == "length":
-            truncated = True
-            reply = await draft(180, " Return two claims instead.")
-            limit = 1 if level == "L4" else 2
-        if not budget.fits(VERIFY_MS, VERIFY_TAIL_MS):
-            raise _StageTimeout
-        body = _decode(reply)
-        if not isinstance(body, dict) or not isinstance(body.get("claims"), list):
-            raise ProviderError("bad_json")
-        claims = [_claim(value) for value in body["claims"][:limit]]
-    except _StageTimeout:
-        if truncated:
-            return card("truncated draft", code="bad_json", refused=False)
-        if usage["calls"] == 0:
-            level = "L5"
-        return card("no time to answer", no_time=True)
-    except ProviderError as exc:
-        return card(
-            "provider error", code=exc.code, refused=not truncated or exc.code != "bad_json"
-        )
+    data = {"question": question, "spans": spans}
+    previous_finish = None
+    while True:
+        retry = bool(attempts)
+        prompt = DRAFT_PROMPT
+        if retry:
+            prompt += " The previous draft did not complete cleanly. Return only complete JSON."
+        try:
+            reply = await call(prompt, data, kind="draft_retry" if retry else "draft")
+        except _StageTimeout:
+            return deadline_refusal()
+        except ProviderError as exc:
+            if exc.code == "timeout":
+                return deadline_refusal()
+            return card("provider error", code=exc.code, refusal_reason="provider_error")
+        if reply is None:
+            return rejected_draft(previous_finish) if retry else contract_refusal(no_time=True)
+        try:
+            body = json.loads(reply.content)
+            attempts[-1]["json_parsed"] = True
+            if reply.finish_reason != "stop":
+                raise ProviderError("bad_json")
+            claims = validate_draft(body)
+        except (TypeError, ValueError, ProviderError):
+            previous_finish = reply.finish_reason
+            if retry:
+                return rejected_draft(previous_finish)
+        else:
+            if not budget.fits(VERIFY_MS, VERIFY_TAIL_MS):
+                return card("no time to answer", no_time=True, refusal_reason="no_time")
+            break
 
     if not claims:
         return card(insufficient)
@@ -280,19 +357,9 @@ async def answer(
     counters["quotes_claimed"] = len(claims)
     counters["quotes_verified"] = sum(verdict.ok for verdict in verdicts)
     rows = [None] * len(claims)
-    repair_rounds = {"L0": 2, "L1": 1}.get(level, 0)
     for i, (claim, verdict) in enumerate(zip(claims, verdicts, strict=True)):
         if verdict.ok:
             rows[i] = _entry(claim.sentence, claim.quote, claim.source_id, verified=True)
-            continue
-        if not repair_rounds and level in ("L2", "L3", "L4"):
-            rows[i] = _entry(
-                claim.sentence, claim.quote, claim.source_id, flagged=True, reasons=verdict.reasons
-            )
-            continue
-        left = budget.left_ms()
-        repair_ms = left * REPAIR_SHARE
-        if not repair_rounds or left < repair_ms * SAFETY_FACTOR + DRAFT_TAIL_MS:
             continue
         payload = {
             "sentence": claim.sentence,
@@ -304,21 +371,43 @@ async def answer(
         }
         if "word_order" in verdict.reasons:
             payload["order_instruction"] = "Keep the content words in the exact order of the quote."
-        repair_rounds -= 1
-        counters["repairs_used"] += 1
         try:
-            repaired = await call(REPAIR_PROMPT, payload, 180, repair_ms * SAFETY_FACTOR)
+            repaired = await call(REPAIR_PROMPT, payload, kind="claim_repair")
         except _StageTimeout:
-            continue
+            return deadline_refusal()
         except ProviderError as exc:
-            return card("provider error", code=exc.code)
-        if not budget.fits(VERIFY_MS, VERIFY_TAIL_MS):
-            continue
-        if repaired.finish_reason == "stop" and repaired.content.strip() == "drop":
+            if exc.code == "timeout":
+                return deadline_refusal()
+            return card("provider error", code=exc.code, refusal_reason="provider_error")
+        if repaired is None:
+            if level == "L2":
+                rows[i] = _entry(
+                    claim.sentence,
+                    claim.quote,
+                    claim.source_id,
+                    flagged=True,
+                    reasons=verdict.reasons,
+                )
             continue
         try:
-            corrected = _claim(_decode(repaired))
+            body = json.loads(repaired.content)
+        except (TypeError, ValueError):
+            body = None
+        else:
+            attempts[-1]["json_parsed"] = True
+        if repaired.finish_reason != "stop":
+            continue
+        try:
+            corrected = _claim(body)
         except ProviderError:
+            attempts[-1]["refusal_reason"] = "draft_not_valid_json"
+            counters["sentences_dropped"] = len(claims) - counters["quotes_verified"]
+            return card(
+                "repair did not return a complete claim",
+                code="draft_not_valid_json",
+                refusal_reason="draft_not_valid_json",
+            )
+        if not budget.fits(VERIFY_MS, VERIFY_TAIL_MS):
             continue
         if quotecheck.verify(corrected, pages, allowed).ok:
             rows[i] = _entry(
@@ -333,6 +422,8 @@ async def answer(
     survivors = [row for row in rows if row is not None]
     dropped = len(rows) - len(survivors)
     counters["sentences_dropped"] = dropped
-    if not survivors or dropped * 2 > len(rows):
+    if not budget.fits(0, RENDER_MS):
+        return card("no time to answer", no_time=True, refusal_reason="no_time")
+    if not counters["quotes_verified"] or dropped * 2 > len(rows):
         return card(insufficient)
     return render(survivors)

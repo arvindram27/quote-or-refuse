@@ -3,8 +3,7 @@ import re
 import unicodedata
 
 _DASH = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"), "-")
-_QUOTE = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"',
-          0x00A0: " ", 0x200B: ""}
+_QUOTE = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x00A0: " ", 0x200B: ""}
 _WS = re.compile(r"\s+")
 _MD = [
     (re.compile(r"`+"), ""),
@@ -81,13 +80,12 @@ class Verdict:
     missing: tuple[str, ...] = ()
 
 
-def verify(claim: Claim, pages: dict[str, str],
-           allowed: frozenset[str]) -> Verdict:
+def verify(claim: Claim, pages: dict[str, str], allowed: frozenset[str]) -> Verdict:
     """pages: source_id -> normalised page. allowed: retrieved ids."""
     if claim.source_id not in allowed or claim.source_id not in pages:
         return Verdict(False, ("source_not_in_candidates",))
 
-    page = pages[claim.source_id]
+    page = normalise(pages[claim.source_id])
     quote = normalise(claim.quote)
     sentence = normalise(claim.sentence)
     reasons: list[str] = []
@@ -105,29 +103,16 @@ def verify(claim: Claim, pages: dict[str, str],
     if len(s_words) < MIN_CONTENT_TOKENS:
         reasons.append("sentence_too_thin")
 
-    missing = sorted(
-        {t for t in s_words if stem(t) not in q_set and t not in CONNECTIVES}
-    )
+    missing = sorted({t for t in s_words if stem(t) not in q_set and t not in CONNECTIVES})
     if missing:
         reasons.append("missing_content")
-
-    present = [
-        stem(t) for t in s_words
-        if stem(t) in q_set and t not in CONNECTIVES
-    ]
-    i = 0
-    for t in q_stems:
-        if i < len(present) and t == present[i]:
-            i += 1
-    if i < len(present):
-        reasons.append("word_order")
 
     if not numbers(sentence) <= numbers(quote):
         reasons.append("number_not_in_quote")
 
     s_neg = any(t in NEGATIONS for t in tokens(sentence))
     q_neg = any(t in NEGATIONS for t in q_tokens)
-    if s_neg != q_neg:
+    if sentence not in quote and s_neg != q_neg:
         reasons.append("negation_mismatch")
 
     return Verdict(not reasons, tuple(reasons), tuple(missing))

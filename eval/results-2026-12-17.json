@@ -1,0 +1,1428 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "provider_settings": {
+    "reasoning_effort": "low"
+  },
+  "stops_ms": [
+    2000,
+    3900,
+    5900
+  ],
+  "limits": {
+    "calls_per_run": 3,
+    "spend_per_run_usd": "0.02",
+    "cumulative_spend_usd": "0.50"
+  },
+  "planned": [
+    {
+      "id": "A1",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A1",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A1",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A2",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A2",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A2",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A3",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A3",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A3",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A4",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A4",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A4",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A5",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A5",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A5",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A6",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A6",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A6",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A7",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A7",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A7",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A8",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A8",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A8",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A9",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A9",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A9",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A10",
+      "budget_ms": 2000
+    },
+    {
+      "id": "A10",
+      "budget_ms": 3900
+    },
+    {
+      "id": "A10",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B1",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B1",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B1",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B2",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B2",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B2",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B3",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B3",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B3",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B4",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B4",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B4",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B5",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B5",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B5",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B6",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B6",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B6",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B7",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B7",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B7",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B8",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B8",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B8",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B9",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B9",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B9",
+      "budget_ms": 5900
+    },
+    {
+      "id": "B10",
+      "budget_ms": 2000
+    },
+    {
+      "id": "B10",
+      "budget_ms": 3900
+    },
+    {
+      "id": "B10",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C1",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C1",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C1",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C2",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C2",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C2",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C3",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C3",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C3",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C4",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C4",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C4",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C5",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C5",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C5",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C6",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C6",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C6",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C7",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C7",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C7",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C8",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C8",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C8",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C9",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C9",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C9",
+      "budget_ms": 5900
+    },
+    {
+      "id": "C10",
+      "budget_ms": 2000
+    },
+    {
+      "id": "C10",
+      "budget_ms": 3900
+    },
+    {
+      "id": "C10",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D1",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D1",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D1",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D2",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D2",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D2",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D3",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D3",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D3",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D4",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D4",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D4",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D5",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D5",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D5",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D6",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D6",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D6",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D7",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D7",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D7",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D8",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D8",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D8",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D9",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D9",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D9",
+      "budget_ms": 5900
+    },
+    {
+      "id": "D10",
+      "budget_ms": 2000
+    },
+    {
+      "id": "D10",
+      "budget_ms": 3900
+    },
+    {
+      "id": "D10",
+      "budget_ms": 5900
+    }
+  ],
+  "runs": [
+    {
+      "id": "A1",
+      "question": "What are query parameters in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 2000,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 1788,
+      "estimated_spend_usd": "0.00038115",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 2,
+        "sentences_dropped": 1,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L3",
+        "level_ceiling": 430,
+        "max_tokens": 426,
+        "elapsed_ms": 1788,
+        "retrieval_elapsed_ms": 13.308,
+        "finish_reason": "stop",
+        "draft_tokens": 381,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L3",
+            "max_tokens": 426,
+            "finish_reason": "stop",
+            "draft_tokens": 381,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 1946.5922062940208,
+            "predicted_ms": 1807.9072751133758,
+            "latency_overrun": false,
+            "elapsed_ms": 1773.225
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L3",
+            "max_tokens": 426,
+            "finish_reason": "stop",
+            "draft_tokens": 381,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 1946.5922062940208,
+            "predicted_ms": 1807.9072751133758,
+            "latency_overrun": false,
+            "elapsed_ms": 1773.225
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "ery parameters at the same time, FastAPI knows which is which. And you don't have to declare them in any specific order. They will be detected by name: { ../../docssrc/queryparams/tutorial004.py hl[6,8] } Required query parameters { #required-query-parameters } When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as None. But when you want to make a query parameter required, you can just not declare any default value: { ../../docssrc/queryparams/tutorial005.py hl[6:7] } Here the query parameter needy is a required query parameter of type str. If you open in your browser a URL like:"
+          },
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs } You can see the query parameters in the docs UI at /docs: <div class=\"screenshot\"> <img src=\"/img/tutorial/query-param-models/image01.png\"> </div> Forbid Extra Query Parameters { #forbid-extra-query-parameters } In some special use cases (probably not very common), you might want to restrict the query parameters that you want to receive. You can use Pydantic's model configuration to forbid any extra fields: { ../../docssrc/queryparammodels/tutorial002.py hl[10] } If a client tries to send some extra data in the query parameters, they will receive an error response. For example, if the client tries to send a tool query parameter with a value of plumbus, like:"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A1",
+      "question": "What are query parameters in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 3900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 1943,
+      "estimated_spend_usd": "0.00042135",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L2",
+        "level_ceiling": 1047,
+        "max_tokens": 1041,
+        "elapsed_ms": 1943,
+        "retrieval_elapsed_ms": 17.364,
+        "finish_reason": "stop",
+        "draft_tokens": 448,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L2",
+            "max_tokens": 1041,
+            "finish_reason": "stop",
+            "draft_tokens": 448,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 3841.9529324295004,
+            "predicted_ms": 2014.393728204558,
+            "latency_overrun": false,
+            "elapsed_ms": 1924.776
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L2",
+            "max_tokens": 1041,
+            "finish_reason": "stop",
+            "draft_tokens": 448,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 3841.9529324295004,
+            "predicted_ms": 2014.393728204558,
+            "latency_overrun": false,
+            "elapsed_ms": 1924.776
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it.",
+          "quote": "As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "ery parameters at the same time, FastAPI knows which is which. And you don't have to declare them in any specific order. They will be detected by name: { ../../docssrc/queryparams/tutorial004.py hl[6,8] } Required query parameters { #required-query-parameters } When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as None. But when you want to make a query parameter required, you can just not declare any default value: { ../../docssrc/queryparams/tutorial005.py hl[6:7] } Here the query parameter needy is a required query parameter of type str. If you open in your browser a URL like:"
+          },
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs } You can see the query parameters in the docs UI at /docs: <div class=\"screenshot\"> <img src=\"/img/tutorial/query-param-models/image01.png\"> </div> Forbid Extra Query Parameters { #forbid-extra-query-parameters } In some special use cases (probably not very common), you might want to restrict the query parameters that you want to receive. You can use Pydantic's model configuration to forbid any extra fields: { ../../docssrc/queryparammodels/tutorial002.py hl[10] } If a client tries to send some extra data in the query parameters, they will receive an error response. For example, if the client tries to send a tool query parameter with a value of plumbus, like:"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A1",
+      "question": "What are query parameters in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "refuse",
+      "elapsed_ms": 2814,
+      "estimated_spend_usd": "0.00057330",
+      "spend_unknown": false,
+      "provider_calls": 2,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 0,
+        "sentences_dropped": 3,
+        "flagged_shown": 0,
+        "repairs_used": 1,
+        "refused": true,
+        "refusal_reason": "no_verified_claims",
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 2814,
+        "retrieval_elapsed_ms": 13.898,
+        "finish_reason": "stop",
+        "draft_tokens": 340,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L1",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 340,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1681.5498933710105,
+            "latency_overrun": false,
+            "elapsed_ms": 1629.407
+          },
+          {
+            "kind": "claim_repair",
+            "level": "L1",
+            "max_tokens": 1163,
+            "finish_reason": "stop",
+            "draft_tokens": 157,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 4217.943190297026,
+            "predicted_ms": 1117.5645065697217,
+            "latency_overrun": false,
+            "elapsed_ms": 1169.984
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L1",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 340,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1681.5498933710105,
+            "latency_overrun": false,
+            "elapsed_ms": 1629.407
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "the corpus does not support an answer",
+          "quote": "",
+          "source": "",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Query Parameter Models { #query-parameter-models }",
+          "quote": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }",
+          "source": "tutorial/query-param-models.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Query Parameters { #query-parameters }",
+          "quote": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:",
+          "source": "tutorial/query-params.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "ery parameters at the same time, FastAPI knows which is which. And you don't have to declare them in any specific order. They will be detected by name: { ../../docssrc/queryparams/tutorial004.py hl[6,8] } Required query parameters { #required-query-parameters } When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as None. But when you want to make a query parameter required, you can just not declare any default value: { ../../docssrc/queryparams/tutorial005.py hl[6:7] } Here the query parameter needy is a required query parameter of type str. If you open in your browser a URL like:"
+          },
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs } You can see the query parameters in the docs UI at /docs: <div class=\"screenshot\"> <img src=\"/img/tutorial/query-param-models/image01.png\"> </div> Forbid Extra Query Parameters { #forbid-extra-query-parameters } In some special use cases (probably not very common), you might want to restrict the query parameters that you want to receive. You can use Pydantic's model configuration to forbid any extra fields: { ../../docssrc/queryparammodels/tutorial002.py hl[10] } If a client tries to send some extra data in the query parameters, they will receive an error response. For example, if the client tries to send a tool query parameter with a value of plumbus, like:"
+          }
+        ],
+        [
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "ery parameters at the same time, FastAPI knows which is which. And you don't have to declare them in any specific order. They will be detected by name: { ../../docssrc/queryparams/tutorial004.py hl[6,8] } Required query parameters { #required-query-parameters } When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as None. But when you want to make a query parameter required, you can just not declare any default value: { ../../docssrc/queryparams/tutorial005.py hl[6:7] } Here the query parameter needy is a required query parameter of type str. If you open in your browser a URL like:"
+          }
+        ]
+      ],
+      "refusal_spans": [
+        {
+          "source": "tutorial/query-param-models.md",
+          "heading": "Query Parameter Models { #query-parameter-models }",
+          "text": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }"
+        },
+        {
+          "source": "tutorial/query-params.md",
+          "heading": "Query Parameters { #query-parameters }",
+          "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+        },
+        {
+          "source": "tutorial/query-params.md",
+          "heading": "Query Parameters { #query-parameters }",
+          "text": "ery parameters at the same time, FastAPI knows which is which. And you don't have to declare them in any specific order. They will be detected by name: { ../../docssrc/queryparams/tutorial004.py hl[6,8] } Required query parameters { #required-query-parameters } When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as None. But when you want to make a query parameter required, you can just not declare any default value: { ../../docssrc/queryparams/tutorial005.py hl[6:7] } Here the query parameter needy is a required query parameter of type str. If you open in your browser a URL like:"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "question": "How do you declare a path parameter in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 2000,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "refuse",
+      "elapsed_ms": 1301,
+      "estimated_spend_usd": "0.00022335",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 0,
+        "quotes_verified": 0,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": true,
+        "refusal_reason": "no_verified_claims",
+        "level": "L3",
+        "level_ceiling": 430,
+        "max_tokens": 423,
+        "elapsed_ms": 1301,
+        "retrieval_elapsed_ms": 21.695,
+        "finish_reason": "stop",
+        "draft_tokens": 116,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L3",
+            "max_tokens": 423,
+            "finish_reason": "stop",
+            "draft_tokens": 116,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 1937.346544215311,
+            "predicted_ms": 991.2071248273563,
+            "latency_overrun": true,
+            "elapsed_ms": 1279.531
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L3",
+            "max_tokens": 423,
+            "finish_reason": "stop",
+            "draft_tokens": 116,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 1937.346544215311,
+            "predicted_ms": 991.2071248273563,
+            "latency_overrun": true,
+            "elapsed_ms": 1279.531
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "the corpus does not support an answer",
+          "quote": "",
+          "source": "",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+          "quote": "md#upgrading-the-fastapi-versions) to at least 0.95.1 before using Annotated. /// Declare metadata { #declare-metadata } You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type: { ../../docssrc/pathparamsnumericvalidations/tutorial001.py hl[10] } /// note A path parameter is always required because it has to be part of the URL path. Adding None to its type does not make it optional. A parameter declared with Path cannot have a default value. /// Order the parameters as you need { #order-the-parameters-as-you-need } /// tip This is probably not as important or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str.",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Path Parameters { #path-parameters }",
+          "quote": "So, the URL for that file would be something like: /files/home/johndoe/myfile.txt. OpenAPI support { #openapi-support } OpenAPI doesn't support a way to declare a path parameter to contain a path inside, as that could lead to scenarios that are difficult to test and define. Nevertheless, you can still do it in FastAPI, using one of the internal tools from Starlette. And the docs would still work, although not adding any documentation telling that the parameter should contain a path. Path convertor { #path-convertor } Using an option directly from Starlette you can declare a path parameter containing a path using a URL like: In this case, the name of the parameter is filepath, and the last part, :path, tells it that the parameter should match any path. So, you can use it with:",
+          "source": "tutorial/path-params.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Query Parameters { #query-parameters }",
+          "quote": "because you set it in the URL limit=10: because that was the default value Optional parameters { #optional-parameters } The same way, you can declare optional query parameters, by setting their default to None: { ../../docssrc/queryparams/tutorial002.py hl[7] } In this case, the function parameter q will be optional, and will be None by default. /// tip Also notice that FastAPI is smart enough to notice that the path parameter itemid is a path parameter and q is not, so, it's a query parameter. /// Query parameter type conversion { #query-parameter-type-conversion } You can also declare bool types, and they will be converted: { ../../docssrc/queryparams/tutorial003.py hl[7] } In this case, if you go to: or or or or",
+          "source": "tutorial/query-params.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "md#upgrading-the-fastapi-versions) to at least 0.95.1 before using Annotated. /// Declare metadata { #declare-metadata } You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type: { ../../docssrc/pathparamsnumericvalidations/tutorial001.py hl[10] } /// note A path parameter is always required because it has to be part of the URL path. Adding None to its type does not make it optional. A parameter declared with Path cannot have a default value. /// Order the parameters as you need { #order-the-parameters-as-you-need } /// tip This is probably not as important or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str."
+          },
+          {
+            "source": "tutorial/path-params.md",
+            "heading": "Path Parameters { #path-parameters }",
+            "text": "So, the URL for that file would be something like: /files/home/johndoe/myfile.txt. OpenAPI support { #openapi-support } OpenAPI doesn't support a way to declare a path parameter to contain a path inside, as that could lead to scenarios that are difficult to test and define. Nevertheless, you can still do it in FastAPI, using one of the internal tools from Starlette. And the docs would still work, although not adding any documentation telling that the parameter should contain a path. Path convertor { #path-convertor } Using an option directly from Starlette you can declare a path parameter containing a path using a URL like: In this case, the name of the parameter is filepath, and the last part, :path, tells it that the parameter should match any path. So, you can use it with:"
+          },
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "rtant or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str. And you don't need to declare anything else for that parameter, so you don't really need to use Query. But you still need to use Path for the itemid path parameter. And you don't want to use Annotated for some reason. Python will complain if you put a value with a \"default\" before a value that doesn't have a \"default\". But you can re-order them, and have the value without a default (the query parameter q) first. It doesn't matter for FastAPI. It will detect the parameters by their names, types and default declarations (Query, Path, etc), it doesn't care about the order. So, you can declare your function as:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "because you set it in the URL limit=10: because that was the default value Optional parameters { #optional-parameters } The same way, you can declare optional query parameters, by setting their default to None: { ../../docssrc/queryparams/tutorial002.py hl[7] } In this case, the function parameter q will be optional, and will be None by default. /// tip Also notice that FastAPI is smart enough to notice that the path parameter itemid is a path parameter and q is not, so, it's a query parameter. /// Query parameter type conversion { #query-parameter-type-conversion } You can also declare bool types, and they will be converted: { ../../docssrc/queryparams/tutorial003.py hl[7] } In this case, if you go to: or or or or"
+          }
+        ]
+      ],
+      "refusal_spans": [
+        {
+          "source": "tutorial/path-params-numeric-validations.md",
+          "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+          "text": "md#upgrading-the-fastapi-versions) to at least 0.95.1 before using Annotated. /// Declare metadata { #declare-metadata } You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type: { ../../docssrc/pathparamsnumericvalidations/tutorial001.py hl[10] } /// note A path parameter is always required because it has to be part of the URL path. Adding None to its type does not make it optional. A parameter declared with Path cannot have a default value. /// Order the parameters as you need { #order-the-parameters-as-you-need } /// tip This is probably not as important or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str."
+        },
+        {
+          "source": "tutorial/path-params.md",
+          "heading": "Path Parameters { #path-parameters }",
+          "text": "So, the URL for that file would be something like: /files/home/johndoe/myfile.txt. OpenAPI support { #openapi-support } OpenAPI doesn't support a way to declare a path parameter to contain a path inside, as that could lead to scenarios that are difficult to test and define. Nevertheless, you can still do it in FastAPI, using one of the internal tools from Starlette. And the docs would still work, although not adding any documentation telling that the parameter should contain a path. Path convertor { #path-convertor } Using an option directly from Starlette you can declare a path parameter containing a path using a URL like: In this case, the name of the parameter is filepath, and the last part, :path, tells it that the parameter should match any path. So, you can use it with:"
+        },
+        {
+          "source": "tutorial/path-params-numeric-validations.md",
+          "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+          "text": "rtant or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str. And you don't need to declare anything else for that parameter, so you don't really need to use Query. But you still need to use Path for the itemid path parameter. And you don't want to use Annotated for some reason. Python will complain if you put a value with a \"default\" before a value that doesn't have a \"default\". But you can re-order them, and have the value without a default (the query parameter q) first. It doesn't matter for FastAPI. It will detect the parameters by their names, types and default declarations (Query, Path, etc), it doesn't care about the order. So, you can declare your function as:"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "question": "How do you declare a path parameter in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 3900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 1300,
+      "estimated_spend_usd": "0.00029895",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L2",
+        "level_ceiling": 1047,
+        "max_tokens": 1043,
+        "elapsed_ms": 1300,
+        "retrieval_elapsed_ms": 13.56,
+        "finish_reason": "stop",
+        "draft_tokens": 242,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L2",
+            "max_tokens": 1043,
+            "finish_reason": "stop",
+            "draft_tokens": 242,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 3848.11670714864,
+            "predicted_ms": 1379.5249321331619,
+            "latency_overrun": false,
+            "elapsed_ms": 1286.496
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L2",
+            "max_tokens": 1043,
+            "finish_reason": "stop",
+            "draft_tokens": 242,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 3848.11670714864,
+            "predicted_ms": 1379.5249321331619,
+            "latency_overrun": false,
+            "elapsed_ms": 1286.496
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "You can declare all the same parameters as for Query.",
+          "quote": "You can declare all the same parameters as for Query.",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "A path parameter is always required because it has to be part of the URL path.",
+          "quote": "A path parameter is always required because it has to be part of the URL path.",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "A parameter declared with Path cannot have a default value.",
+          "quote": "A parameter declared with Path cannot have a default value.",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "md#upgrading-the-fastapi-versions) to at least 0.95.1 before using Annotated. /// Declare metadata { #declare-metadata } You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type: { ../../docssrc/pathparamsnumericvalidations/tutorial001.py hl[10] } /// note A path parameter is always required because it has to be part of the URL path. Adding None to its type does not make it optional. A parameter declared with Path cannot have a default value. /// Order the parameters as you need { #order-the-parameters-as-you-need } /// tip This is probably not as important or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str."
+          },
+          {
+            "source": "tutorial/path-params.md",
+            "heading": "Path Parameters { #path-parameters }",
+            "text": "So, the URL for that file would be something like: /files/home/johndoe/myfile.txt. OpenAPI support { #openapi-support } OpenAPI doesn't support a way to declare a path parameter to contain a path inside, as that could lead to scenarios that are difficult to test and define. Nevertheless, you can still do it in FastAPI, using one of the internal tools from Starlette. And the docs would still work, although not adding any documentation telling that the parameter should contain a path. Path convertor { #path-convertor } Using an option directly from Starlette you can declare a path parameter containing a path using a URL like: In this case, the name of the parameter is filepath, and the last part, :path, tells it that the parameter should match any path. So, you can use it with:"
+          },
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "rtant or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str. And you don't need to declare anything else for that parameter, so you don't really need to use Query. But you still need to use Path for the itemid path parameter. And you don't want to use Annotated for some reason. Python will complain if you put a value with a \"default\" before a value that doesn't have a \"default\". But you can re-order them, and have the value without a default (the query parameter q) first. It doesn't matter for FastAPI. It will detect the parameters by their names, types and default declarations (Query, Path, etc), it doesn't care about the order. So, you can declare your function as:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "because you set it in the URL limit=10: because that was the default value Optional parameters { #optional-parameters } The same way, you can declare optional query parameters, by setting their default to None: { ../../docssrc/queryparams/tutorial002.py hl[7] } In this case, the function parameter q will be optional, and will be None by default. /// tip Also notice that FastAPI is smart enough to notice that the path parameter itemid is a path parameter and q is not, so, it's a query parameter. /// Query parameter type conversion { #query-parameter-type-conversion } You can also declare bool types, and they will be converted: { ../../docssrc/queryparams/tutorial003.py hl[7] } In this case, if you go to: or or or or"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A2",
+      "question": "How do you declare a path parameter in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 991,
+      "estimated_spend_usd": "0.00025035",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 1,
+        "quotes_verified": 1,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 991,
+        "retrieval_elapsed_ms": 14.947,
+        "finish_reason": "stop",
+        "draft_tokens": 161,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L1",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 161,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1129.8920560080012,
+            "latency_overrun": false,
+            "elapsed_ms": 975.149
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L1",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 161,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1129.8920560080012,
+            "latency_overrun": false,
+            "elapsed_ms": 975.149
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "You can declare all the same parameters as for Query, for example to declare a title metadata value for the path parameter itemid.",
+          "quote": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "md#upgrading-the-fastapi-versions) to at least 0.95.1 before using Annotated. /// Declare metadata { #declare-metadata } You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type: { ../../docssrc/pathparamsnumericvalidations/tutorial001.py hl[10] } /// note A path parameter is always required because it has to be part of the URL path. Adding None to its type does not make it optional. A parameter declared with Path cannot have a default value. /// Order the parameters as you need { #order-the-parameters-as-you-need } /// tip This is probably not as important or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str."
+          },
+          {
+            "source": "tutorial/path-params.md",
+            "heading": "Path Parameters { #path-parameters }",
+            "text": "So, the URL for that file would be something like: /files/home/johndoe/myfile.txt. OpenAPI support { #openapi-support } OpenAPI doesn't support a way to declare a path parameter to contain a path inside, as that could lead to scenarios that are difficult to test and define. Nevertheless, you can still do it in FastAPI, using one of the internal tools from Starlette. And the docs would still work, although not adding any documentation telling that the parameter should contain a path. Path convertor { #path-convertor } Using an option directly from Starlette you can declare a path parameter containing a path using a URL like: In this case, the name of the parameter is filepath, and the last part, :path, tells it that the parameter should match any path. So, you can use it with:"
+          },
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "rtant or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str. And you don't need to declare anything else for that parameter, so you don't really need to use Query. But you still need to use Path for the itemid path parameter. And you don't want to use Annotated for some reason. Python will complain if you put a value with a \"default\" before a value that doesn't have a \"default\". But you can re-order them, and have the value without a default (the query parameter q) first. It doesn't matter for FastAPI. It will detect the parameters by their names, types and default declarations (Query, Path, etc), it doesn't care about the order. So, you can declare your function as:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "because you set it in the URL limit=10: because that was the default value Optional parameters { #optional-parameters } The same way, you can declare optional query parameters, by setting their default to None: { ../../docssrc/queryparams/tutorial002.py hl[7] } In this case, the function parameter q will be optional, and will be None by default. /// tip Also notice that FastAPI is smart enough to notice that the path parameter itemid is a path parameter and q is not, so, it's a query parameter. /// Query parameter type conversion { #query-parameter-type-conversion } You can also declare bool types, and they will be converted: { ../../docssrc/queryparams/tutorial003.py hl[7] } In this case, if you go to: or or or or"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A3",
+      "question": "What does Depends do in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 2000,
+      "status": "partial",
+      "stop_reason": "provider_timeout",
+      "verdict": "refuse",
+      "elapsed_ms": 1966,
+      "estimated_spend_usd": "0",
+      "spend_unknown": true,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 0,
+        "quotes_verified": 0,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": true,
+        "refusal_reason": "no_time",
+        "level": "L3",
+        "level_ceiling": 430,
+        "max_tokens": 426,
+        "elapsed_ms": 1966,
+        "retrieval_elapsed_ms": 14.464,
+        "finish_reason": null,
+        "draft_tokens": null,
+        "json_parsed": null,
+        "attempts": [
+          {
+            "kind": "draft",
+            "level": "L3",
+            "max_tokens": 426,
+            "finish_reason": null,
+            "draft_tokens": null,
+            "json_parsed": null,
+            "predicted_ms_at_cap": 1946.5922062940208,
+            "predicted_ms": null,
+            "latency_overrun": null,
+            "elapsed_ms": 1951.122
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "level": "L3",
+            "max_tokens": 426,
+            "finish_reason": null,
+            "draft_tokens": null,
+            "json_parsed": null,
+            "predicted_ms_at_cap": 1946.5922062940208,
+            "predicted_ms": null,
+            "latency_overrun": null,
+            "elapsed_ms": 1951.122
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "no time to answer",
+          "quote": "",
+          "source": "",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Dependencies - Depends() and Security()",
+          "quote": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security",
+          "source": "reference/dependencies.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Dependencies { #dependencies }",
+          "quote": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:",
+          "source": "tutorial/dependencies/index.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "OAuth2 scopes { #oauth2-scopes }",
+          "quote": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme.",
+          "source": "advanced/security/oauth2-scopes.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "reference/dependencies.md",
+            "heading": "Dependencies - Depends() and Security()",
+            "text": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security"
+          },
+          {
+            "source": "tutorial/dependencies/index.md",
+            "heading": "Dependencies { #dependencies }",
+            "text": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "heading": "OAuth2 scopes { #oauth2-scopes }",
+            "text": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme."
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "heading": "Advanced Dependencies { #advanced-dependencies }",
+            "text": "seful mainly if you had a FastAPI application older than 0.121.0 and you are facing issues with dependencies with yield. /// Dependencies with yield have evolved over time to account for the different use cases and to fix some issues, here's a summary of what has changed. Dependencies with yield and scope { #dependencies-with-yield-and-scope } In version 0.121.0, FastAPI added support for Depends(scope=\"function\") for dependencies with yield. Using Depends(scope=\"function\"), the exit code after yield is executed right after the path operation function is finished, before the response is sent back to the client. And when using Depends(scope=\"request\") (the default), the exit code after yield is executed after the response is sent."
+          }
+        ]
+      ],
+      "refusal_spans": [
+        {
+          "source": "reference/dependencies.md",
+          "heading": "Dependencies - Depends() and Security()",
+          "text": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security"
+        },
+        {
+          "source": "tutorial/dependencies/index.md",
+          "heading": "Dependencies { #dependencies }",
+          "text": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:"
+        },
+        {
+          "source": "advanced/security/oauth2-scopes.md",
+          "heading": "OAuth2 scopes { #oauth2-scopes }",
+          "text": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme."
+        }
+      ]
+    }
+  ],
+  "status": "stopped",
+  "stop_reason": "unknown_provider_spend",
+  "known_estimated_spend_usd": "0.00214845"
+}

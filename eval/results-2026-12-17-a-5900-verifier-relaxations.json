@@ -1,0 +1,1960 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "provider_settings": {
+    "reasoning_effort": "low"
+  },
+  "stops_ms": [
+    5900
+  ],
+  "claim_capture": "offline_verifier_replay",
+  "limits": {
+    "calls_per_run": 3,
+    "spend_per_run_usd": "0.02",
+    "cumulative_spend_usd": "0.20"
+  },
+  "planned": [
+    {
+      "id": "A1",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A2",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A3",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A4",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A5",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A6",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A7",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A8",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A9",
+      "budget_ms": 5900
+    },
+    {
+      "id": "A10",
+      "budget_ms": 5900
+    }
+  ],
+  "runs": [
+    {
+      "id": "A1",
+      "question": "What are query parameters in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 2965,
+      "estimated_spend_usd": "0.0003483",
+      "reported_spend_usd": "0.0003483",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 2965,
+        "retrieval_elapsed_ms": 16.22,
+        "finish_reason": "stop",
+        "draft_tokens": 305,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 305,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1573.6838357860647,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "As they are part of the URL, they are \"naturally\" strings.",
+                "quote": "As they are part of the URL, they are \"naturally\" strings.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2947.089,
+            "tokens_in": 1102,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 305,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1573.6838357860647,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "As they are part of the URL, they are \"naturally\" strings.",
+                "quote": "As they are part of the URL, they are \"naturally\" strings.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2947.089,
+            "tokens_in": 1102,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "As they are part of the URL, they are \"naturally\" strings.",
+          "quote": "As they are part of the URL, they are \"naturally\" strings.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "Query Parameter Models { #query-parameter-models } If you have a group of query parameters that are related, you can create a Pydantic model to declare them. This would allow you to re-use the model in multiple places and also to declare validations and metadata for all the parameters at once. 😎 /// note This is supported since FastAPI version 0.115.0. 🤓 /// Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model } Declare the query parameters that you need in a Pydantic model, and then declare the parameter as Query: { ../../docssrc/queryparammodels/tutorial001.py hl[9:13,17] } FastAPI will extract the data for each field from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs }"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "ery parameters at the same time, FastAPI knows which is which. And you don't have to declare them in any specific order. They will be detected by name: { ../../docssrc/queryparams/tutorial004.py hl[6,8] } Required query parameters { #required-query-parameters } When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as None. But when you want to make a query parameter required, you can just not declare any default value: { ../../docssrc/queryparams/tutorial005.py hl[6:7] } Here the query parameter needy is a required query parameter of type str. If you open in your browser a URL like:"
+          },
+          {
+            "source": "tutorial/query-param-models.md",
+            "heading": "Query Parameter Models { #query-parameter-models }",
+            "text": "from the query parameters in the request and give you the Pydantic model you defined. Check the Docs { #check-the-docs } You can see the query parameters in the docs UI at /docs: <div class=\"screenshot\"> <img src=\"/img/tutorial/query-param-models/image01.png\"> </div> Forbid Extra Query Parameters { #forbid-extra-query-parameters } In some special use cases (probably not very common), you might want to restrict the query parameters that you want to receive. You can use Pydantic's model configuration to forbid any extra fields: { ../../docssrc/queryparammodels/tutorial002.py hl[10] } If a client tries to send some extra data in the query parameters, they will receive an error response. For example, if the client tries to send a tool query parameter with a value of plumbus, like:"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A2",
+      "question": "How do you declare a path parameter in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 4910,
+      "estimated_spend_usd": "0.0004401",
+      "reported_spend_usd": "0.0004401",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 4910,
+        "retrieval_elapsed_ms": 16.184,
+        "finish_reason": "stop",
+        "draft_tokens": 456,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 456,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 2039.0488270811175,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+                "quote": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+                "source": "tutorial/path-params-numeric-validations.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "A path parameter is always required because it has to be part of the URL path.",
+                "quote": "A path parameter is always required because it has to be part of the URL path.",
+                "source": "tutorial/path-params-numeric-validations.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "A parameter declared with Path cannot have a default value.",
+                "quote": "A parameter declared with Path cannot have a default value.",
+                "source": "tutorial/path-params-numeric-validations.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 4892.139,
+            "tokens_in": 1110,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 456,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 2039.0488270811175,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+                "quote": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+                "source": "tutorial/path-params-numeric-validations.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "A path parameter is always required because it has to be part of the URL path.",
+                "quote": "A path parameter is always required because it has to be part of the URL path.",
+                "source": "tutorial/path-params-numeric-validations.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "A parameter declared with Path cannot have a default value.",
+                "quote": "A parameter declared with Path cannot have a default value.",
+                "source": "tutorial/path-params-numeric-validations.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 4892.139,
+            "tokens_in": 1110,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+          "quote": "You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type:",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "A path parameter is always required because it has to be part of the URL path.",
+          "quote": "A path parameter is always required because it has to be part of the URL path.",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "A parameter declared with Path cannot have a default value.",
+          "quote": "A parameter declared with Path cannot have a default value.",
+          "source": "tutorial/path-params-numeric-validations.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "md#upgrading-the-fastapi-versions) to at least 0.95.1 before using Annotated. /// Declare metadata { #declare-metadata } You can declare all the same parameters as for Query. For example, to declare a title metadata value for the path parameter itemid you can type: { ../../docssrc/pathparamsnumericvalidations/tutorial001.py hl[10] } /// note A path parameter is always required because it has to be part of the URL path. Adding None to its type does not make it optional. A parameter declared with Path cannot have a default value. /// Order the parameters as you need { #order-the-parameters-as-you-need } /// tip This is probably not as important or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str."
+          },
+          {
+            "source": "tutorial/path-params.md",
+            "heading": "Path Parameters { #path-parameters }",
+            "text": "So, the URL for that file would be something like: /files/home/johndoe/myfile.txt. OpenAPI support { #openapi-support } OpenAPI doesn't support a way to declare a path parameter to contain a path inside, as that could lead to scenarios that are difficult to test and define. Nevertheless, you can still do it in FastAPI, using one of the internal tools from Starlette. And the docs would still work, although not adding any documentation telling that the parameter should contain a path. Path convertor { #path-convertor } Using an option directly from Starlette you can declare a path parameter containing a path using a URL like: In this case, the name of the parameter is filepath, and the last part, :path, tells it that the parameter should match any path. So, you can use it with:"
+          },
+          {
+            "source": "tutorial/path-params-numeric-validations.md",
+            "heading": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }",
+            "text": "rtant or necessary if you use Annotated. /// Let's say that you want to declare the query parameter q as a required str. And you don't need to declare anything else for that parameter, so you don't really need to use Query. But you still need to use Path for the itemid path parameter. And you don't want to use Annotated for some reason. Python will complain if you put a value with a \"default\" before a value that doesn't have a \"default\". But you can re-order them, and have the value without a default (the query parameter q) first. It doesn't matter for FastAPI. It will detect the parameters by their names, types and default declarations (Query, Path, etc), it doesn't care about the order. So, you can declare your function as:"
+          },
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "because you set it in the URL limit=10: because that was the default value Optional parameters { #optional-parameters } The same way, you can declare optional query parameters, by setting their default to None: { ../../docssrc/queryparams/tutorial002.py hl[7] } In this case, the function parameter q will be optional, and will be None by default. /// tip Also notice that FastAPI is smart enough to notice that the path parameter itemid is a path parameter and q is not, so, it's a query parameter. /// Query parameter type conversion { #query-parameter-type-conversion } You can also declare bool types, and they will be converted: { ../../docssrc/queryparams/tutorial003.py hl[7] } In this case, if you go to: or or or or"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A3",
+      "question": "What does Depends do in FastAPI?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "refuse",
+      "elapsed_ms": 5628,
+      "estimated_spend_usd": "0.0006207",
+      "reported_spend_usd": "0.0006207",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 2,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 0,
+        "sentences_dropped": 3,
+        "flagged_shown": 0,
+        "repairs_used": 1,
+        "refused": true,
+        "refusal_reason": "no_verified_claims",
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1692,
+        "elapsed_ms": 5628,
+        "retrieval_elapsed_ms": 13.348,
+        "finish_reason": "stop",
+        "draft_tokens": 261,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 261,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 1438.0807919649897,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "Depends() is a special function that handles dependencies and takes a callable.",
+                "quote": "Dependencies are handled mainly with the special function Depends() that takes a callable.",
+                "source": "reference/dependencies.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              },
+              {
+                "sentence": "When using Depends in a function parameter you give it a single parameter that must be something like a function and you do not call it directly.",
+                "quote": "You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends().",
+                "source": "tutorial/dependencies/index.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              },
+              {
+                "sentence": "FastAPI will, for each new request, take care of processing dependencies declared with Depends.",
+                "quote": "Whenever a new request arrives, FastAPI will take care of:",
+                "source": "tutorial/dependencies/index.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              }
+            ],
+            "elapsed_ms": 2353.644,
+            "tokens_in": 944,
+            "level": "L1"
+          },
+          {
+            "kind": "claim_repair",
+            "max_tokens": 926,
+            "finish_reason": "stop",
+            "draft_tokens": 342,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 3487.5358860789634,
+            "predicted_ms": 1687.7136680901503,
+            "latency_overrun": true,
+            "claim_count": 1,
+            "claims": [
+              {
+                "sentence": "Depends() is a special function that handles dependencies and takes a callable.",
+                "quote": "Dependencies are handled mainly with the special function Depends() that takes a callable.",
+                "source": "reference/dependencies.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              }
+            ],
+            "elapsed_ms": 3253.526,
+            "tokens_in": 782,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 261,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 1438.0807919649897,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "Depends() is a special function that handles dependencies and takes a callable.",
+                "quote": "Dependencies are handled mainly with the special function Depends() that takes a callable.",
+                "source": "reference/dependencies.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              },
+              {
+                "sentence": "When using Depends in a function parameter you give it a single parameter that must be something like a function and you do not call it directly.",
+                "quote": "You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends().",
+                "source": "tutorial/dependencies/index.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              },
+              {
+                "sentence": "FastAPI will, for each new request, take care of processing dependencies declared with Depends.",
+                "quote": "Whenever a new request arrives, FastAPI will take care of:",
+                "source": "tutorial/dependencies/index.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              }
+            ],
+            "elapsed_ms": 2353.644,
+            "tokens_in": 944,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "the corpus does not support an answer",
+          "quote": "",
+          "source": "",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Dependencies - Depends() and Security()",
+          "quote": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security",
+          "source": "reference/dependencies.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Dependencies { #dependencies }",
+          "quote": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:",
+          "source": "tutorial/dependencies/index.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "OAuth2 scopes { #oauth2-scopes }",
+          "quote": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme.",
+          "source": "advanced/security/oauth2-scopes.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "reference/dependencies.md",
+            "heading": "Dependencies - Depends() and Security()",
+            "text": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security"
+          },
+          {
+            "source": "tutorial/dependencies/index.md",
+            "heading": "Dependencies { #dependencies }",
+            "text": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "heading": "OAuth2 scopes { #oauth2-scopes }",
+            "text": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme."
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "heading": "Advanced Dependencies { #advanced-dependencies }",
+            "text": "seful mainly if you had a FastAPI application older than 0.121.0 and you are facing issues with dependencies with yield. /// Dependencies with yield have evolved over time to account for the different use cases and to fix some issues, here's a summary of what has changed. Dependencies with yield and scope { #dependencies-with-yield-and-scope } In version 0.121.0, FastAPI added support for Depends(scope=\"function\") for dependencies with yield. Using Depends(scope=\"function\"), the exit code after yield is executed right after the path operation function is finished, before the response is sent back to the client. And when using Depends(scope=\"request\") (the default), the exit code after yield is executed after the response is sent."
+          }
+        ],
+        [
+          {
+            "source": "reference/dependencies.md",
+            "heading": "Dependencies - Depends() and Security()",
+            "text": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security"
+          },
+          {
+            "source": "tutorial/dependencies/index.md",
+            "heading": "Dependencies { #dependencies }",
+            "text": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "heading": "OAuth2 scopes { #oauth2-scopes }",
+            "text": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme."
+          }
+        ]
+      ],
+      "refusal_spans": [
+        {
+          "source": "reference/dependencies.md",
+          "heading": "Dependencies - Depends() and Security()",
+          "text": "Dependencies - Depends() and Security() Depends() Dependencies are handled mainly with the special function Depends() that takes a callable. Here is the reference for it and its parameters. You can import it directly from fastapi: ::: fastapi.Depends Security() For many scenarios, you can handle security (authorization, authentication, etc.) with dependencies, using Depends(). But when you want to also declare OAuth2 scopes, you can use Security() instead of Depends(). You can import Security() directly from fastapi: ::: fastapi.Security"
+        },
+        {
+          "source": "tutorial/dependencies/index.md",
+          "heading": "Dependencies { #dependencies }",
+          "text": "operation function parameters, use Depends with a new parameter: { ../../docssrc/dependencies/tutorial001.py hl[13,18] } Although you use Depends in the parameters of your function the same way you use Body, Query, etc, Depends works a bit differently. You only give Depends a single parameter. This parameter must be something like a function. You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to Depends(). And that function takes parameters in the same way that path operation functions do. /// tip You'll see what other \"things\", apart from functions, can be used as dependencies in the next chapter. /// Whenever a new request arrives, FastAPI will take care of:"
+        },
+        {
+          "source": "advanced/security/oauth2-scopes.md",
+          "heading": "OAuth2 scopes { #oauth2-scopes }",
+          "text": "Technical Details Security is actually a subclass of Depends, and it has just one extra parameter that we'll see later. But by using Security instead of Depends, FastAPI will know that it can declare security scopes, use them internally, and document the API with OpenAPI. But when you import Query, Path, Depends, Security and others from fastapi, those are actually functions that return special classes. /// Use SecurityScopes { #use-securityscopes } Now update the dependency getcurrentuser. This is the one used by the dependencies above. Here's where we are using the same OAuth2 scheme we created before, declaring it as a dependency: oauth2scheme."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "question": "What is the response_model argument for?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "refuse",
+      "elapsed_ms": 1425,
+      "estimated_spend_usd": "0.0002028",
+      "reported_spend_usd": "0.0002028",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 0,
+        "quotes_verified": 0,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": true,
+        "refusal_reason": "no_verified_claims",
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1692,
+        "elapsed_ms": 1425,
+        "retrieval_elapsed_ms": 12.949,
+        "finish_reason": "stop",
+        "draft_tokens": 53,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 53,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 797.0482211744536,
+            "latency_overrun": true,
+            "claim_count": 0,
+            "claims": [],
+            "elapsed_ms": 1412.392,
+            "tokens_in": 1140,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 53,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 797.0482211744536,
+            "latency_overrun": true,
+            "claim_count": 0,
+            "claims": [],
+            "elapsed_ms": 1412.392,
+            "tokens_in": 1140,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "the corpus does not support an answer",
+          "quote": "",
+          "source": "",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Release Notes",
+          "quote": "er to FastAPI. PR [#13713](https://github.com/fastapi/fastapi/pull/13713) by [@cmtoro](https://github.com/cmtoro). Fixes ⚡️ Fix defaultfactory for response model field with Pydantic V1. PR [#9704](https://github.com/fastapi/fastapi/pull/9704) by [@vvanglro](https://github.com/vvanglro). 🐛 Fix inconsistent processing of model docstring formfeed char with Pydantic V1. PR [#6039](https://github.com/fastapi/fastapi/pull/6039) by [@MaxwellPayne](https://github.com/MaxwellPayne). 🐛 Fix jsonableencoder alters jsonencoders of Pydantic v1 objects. PR [#4972](https://github.com/fastapi/fastapi/pull/4972) by [@aboubacs](https://github.com/aboubacs). 🐛 Reenable allowarbitrarytypes when only 1 argument is used on the API endpoint.",
+          "source": "release-notes.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "General - How To - Recipes { #general-how-to-recipes }",
+          "quote": "General - How To - Recipes { #general-how-to-recipes } Here are several pointers to other places in the docs, for general or frequent questions. Filter Data - Security { #filter-data-security } To ensure that you don't return more data than you should, read the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md). Optimize Response Performance - Response Model - Return Type { #optimize-response-performance-response-model-return-type } To optimize performance when returning JSON data, use a return type or response model, that way Pydantic will handle the serialization to JSON on the Rust side, without going through Python. Read more in the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md).",
+          "source": "how-to/general.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Custom Response - HTML, Stream, File, others { #custom-response-html-stream-file-others }",
+          "quote": "sponse will return: Of course, you will probably find much better ways to take advantage of this than formatting JSON. 😉 orjson or Response Model { #orjson-or-response-model } If what you are looking for is performance, you are probably better off using a [Response Model](../tutorial/response-model.md) than an orjson response. With a response model, FastAPI will use Pydantic to serialize the data to JSON, without using intermediate steps, like converting it with jsonableencoder, which would happen in any other case. And under the hood, Pydantic uses the same underlying Rust mechanisms as orjson to serialize to JSON, so you will already get the best performance with a response model. Default response class { #default-response-class }",
+          "source": "advanced/custom-response.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "release-notes.md",
+            "heading": "Release Notes",
+            "text": "er to FastAPI. PR [#13713](https://github.com/fastapi/fastapi/pull/13713) by [@cmtoro](https://github.com/cmtoro). Fixes ⚡️ Fix defaultfactory for response model field with Pydantic V1. PR [#9704](https://github.com/fastapi/fastapi/pull/9704) by [@vvanglro](https://github.com/vvanglro). 🐛 Fix inconsistent processing of model docstring formfeed char with Pydantic V1. PR [#6039](https://github.com/fastapi/fastapi/pull/6039) by [@MaxwellPayne](https://github.com/MaxwellPayne). 🐛 Fix jsonableencoder alters jsonencoders of Pydantic v1 objects. PR [#4972](https://github.com/fastapi/fastapi/pull/4972) by [@aboubacs](https://github.com/aboubacs). 🐛 Reenable allowarbitrarytypes when only 1 argument is used on the API endpoint."
+          },
+          {
+            "source": "how-to/general.md",
+            "heading": "General - How To - Recipes { #general-how-to-recipes }",
+            "text": "General - How To - Recipes { #general-how-to-recipes } Here are several pointers to other places in the docs, for general or frequent questions. Filter Data - Security { #filter-data-security } To ensure that you don't return more data than you should, read the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md). Optimize Response Performance - Response Model - Return Type { #optimize-response-performance-response-model-return-type } To optimize performance when returning JSON data, use a return type or response model, that way Pydantic will handle the serialization to JSON on the Rust side, without going through Python. Read more in the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md)."
+          },
+          {
+            "source": "advanced/custom-response.md",
+            "heading": "Custom Response - HTML, Stream, File, others { #custom-response-html-stream-file-others }",
+            "text": "sponse will return: Of course, you will probably find much better ways to take advantage of this than formatting JSON. 😉 orjson or Response Model { #orjson-or-response-model } If what you are looking for is performance, you are probably better off using a [Response Model](../tutorial/response-model.md) than an orjson response. With a response model, FastAPI will use Pydantic to serialize the data to JSON, without using intermediate steps, like converting it with jsonableencoder, which would happen in any other case. And under the hood, Pydantic uses the same underlying Rust mechanisms as orjson to serialize to JSON, so you will already get the best performance with a response model. Default response class { #default-response-class }"
+          },
+          {
+            "source": "advanced/response-directly.md",
+            "heading": "Return a Response Directly { #return-a-response-directly }",
+            "text": "Return a Response Directly { #return-a-response-directly } When you create a FastAPI path operation you can normally return any data from it: a dict, a list, a Pydantic model, a database model, etc. If you declare a [Response Model](../tutorial/response-model.md) FastAPI will use it to serialize the data to JSON, using Pydantic. If you don't declare a response model, FastAPI will use the jsonableencoder explained in [JSON Compatible Encoder](../tutorial/encoder.md) and put it in a JSONResponse. You could also create a JSONResponse directly and return it. /// tip You will normally have much better performance using a [Response Model](../tutorial/response-model.md) than returning a JSONResponse directly, as that way it serializes the data using Pydantic, in Rust. ///"
+          }
+        ]
+      ],
+      "refusal_spans": [
+        {
+          "source": "release-notes.md",
+          "heading": "Release Notes",
+          "text": "er to FastAPI. PR [#13713](https://github.com/fastapi/fastapi/pull/13713) by [@cmtoro](https://github.com/cmtoro). Fixes ⚡️ Fix defaultfactory for response model field with Pydantic V1. PR [#9704](https://github.com/fastapi/fastapi/pull/9704) by [@vvanglro](https://github.com/vvanglro). 🐛 Fix inconsistent processing of model docstring formfeed char with Pydantic V1. PR [#6039](https://github.com/fastapi/fastapi/pull/6039) by [@MaxwellPayne](https://github.com/MaxwellPayne). 🐛 Fix jsonableencoder alters jsonencoders of Pydantic v1 objects. PR [#4972](https://github.com/fastapi/fastapi/pull/4972) by [@aboubacs](https://github.com/aboubacs). 🐛 Reenable allowarbitrarytypes when only 1 argument is used on the API endpoint."
+        },
+        {
+          "source": "how-to/general.md",
+          "heading": "General - How To - Recipes { #general-how-to-recipes }",
+          "text": "General - How To - Recipes { #general-how-to-recipes } Here are several pointers to other places in the docs, for general or frequent questions. Filter Data - Security { #filter-data-security } To ensure that you don't return more data than you should, read the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md). Optimize Response Performance - Response Model - Return Type { #optimize-response-performance-response-model-return-type } To optimize performance when returning JSON data, use a return type or response model, that way Pydantic will handle the serialization to JSON on the Rust side, without going through Python. Read more in the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md)."
+        },
+        {
+          "source": "advanced/custom-response.md",
+          "heading": "Custom Response - HTML, Stream, File, others { #custom-response-html-stream-file-others }",
+          "text": "sponse will return: Of course, you will probably find much better ways to take advantage of this than formatting JSON. 😉 orjson or Response Model { #orjson-or-response-model } If what you are looking for is performance, you are probably better off using a [Response Model](../tutorial/response-model.md) than an orjson response. With a response model, FastAPI will use Pydantic to serialize the data to JSON, without using intermediate steps, like converting it with jsonableencoder, which would happen in any other case. And under the hood, Pydantic uses the same underlying Rust mechanisms as orjson to serialize to JSON, so you will already get the best performance with a response model. Default response class { #default-response-class }"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "question": "How does FastAPI validate a request body?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 2662,
+      "estimated_spend_usd": "0.0003654",
+      "reported_spend_usd": "0.0003654",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 2662,
+        "retrieval_elapsed_ms": 16.782,
+        "finish_reason": "stop",
+        "draft_tokens": 359,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 359,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1740.1057532028385,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation.",
+                "quote": "FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation.",
+                "source": "tutorial/body-multiple-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "Again, it will convert the data types, validate, document, etc.",
+                "quote": "Again, it will convert the data types, validate, document, etc.",
+                "source": "tutorial/body-multiple-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "To declare a request body, you use Pydantic models with all their power and benefits.",
+                "quote": "To declare a request body, you use Pydantic models with all their power and benefits.",
+                "source": "tutorial/body.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2643.03,
+            "tokens_in": 1000,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 359,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1740.1057532028385,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation.",
+                "quote": "FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation.",
+                "source": "tutorial/body-multiple-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "Again, it will convert the data types, validate, document, etc.",
+                "quote": "Again, it will convert the data types, validate, document, etc.",
+                "source": "tutorial/body-multiple-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "To declare a request body, you use Pydantic models with all their power and benefits.",
+                "quote": "To declare a request body, you use Pydantic models with all their power and benefits.",
+                "source": "tutorial/body.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2643.03,
+            "tokens_in": 1000,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation.",
+          "quote": "FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation.",
+          "source": "tutorial/body-multiple-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Again, it will convert the data types, validate, document, etc.",
+          "quote": "Again, it will convert the data types, validate, document, etc.",
+          "source": "tutorial/body-multiple-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "To declare a request body, you use Pydantic models with all their power and benefits.",
+          "quote": "To declare a request body, you use Pydantic models with all their power and benefits.",
+          "source": "tutorial/body.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "heading": "Body - Multiple Parameters { #body-multiple-parameters }",
+            "text": "ameters, you can use the special Body parameter embed: as in: { ../../docssrc/bodymultipleparams/tutorial005.py hl[17] } In this case FastAPI will expect a body like: instead of: Recap { #recap } You can add multiple body parameters to your path operation function, even though a request can only have a single body. But FastAPI will handle it, give you the correct data in your function, and validate and document the correct schema in the path operation. You can also declare singular values to be received as part of the body. And you can instruct FastAPI to embed the body in a key even when there is only a single parameter declared."
+          },
+          {
+            "source": "advanced/path-operation-advanced-configuration.md",
+            "heading": "Path Operation Advanced Configuration { #path-operation-advanced-configuration }",
+            "text": "st directly, and extract the body as bytes. This means that FastAPI won't even try to parse the request payload as JSON. And then in our code, we parse that YAML content directly, and then we are again using the same Pydantic model to validate the YAML content: { ../../docssrc/pathoperationadvancedconfiguration/tutorial007.py hl[24:31] } /// tip Here we reuse the same Pydantic model. But the same way, we could have validated it in some other way. ///"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "heading": "Body - Multiple Parameters { #body-multiple-parameters }",
+            "text": "evious model, you could decide that you want to have another key importance in the same body, besides the item and user. If you declare it as is, because it is a singular value, FastAPI will assume that it is a query parameter. But you can instruct FastAPI to treat it as another body key using Body: { ../../docssrc/bodymultipleparams/tutorial003.py hl[23] } In this case, FastAPI will expect a body like: Again, it will convert the data types, validate, document, etc. Multiple body params and query { #multiple-body-params-and-query } Of course, you can also declare additional query parameters whenever you need, additional to any body parameters. As, by default, singular values are interpreted as query parameters, you don't have to explicitly add a Query, you can just do: For example:"
+          },
+          {
+            "source": "tutorial/body.md",
+            "heading": "Request Body { #request-body }",
+            "text": "Request Body { #request-body } When you need to send data from a client (let's say, a browser) to your API, you send it as a request body. A request body is data sent by the client to your API. A response body is the data your API sends to the client. Your API almost always has to send a response body. But clients don't necessarily need to send request bodies all the time, sometimes they only request a path, maybe with some query parameters, but don't send a body. To declare a request body, you use [Pydantic](https://pydantic.dev/docs/) models with all their power and benefits. /// note To send data, you should use one of: POST (the most common), PUT, DELETE or PATCH."
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A6",
+      "question": "What is APIRouter used for?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 3790,
+      "estimated_spend_usd": "0.0004101",
+      "reported_spend_usd": "0.0004101",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1692,
+        "elapsed_ms": 3790,
+        "retrieval_elapsed_ms": 13.673,
+        "finish_reason": "stop",
+        "draft_tokens": 461,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 461,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 2054.4582638789666,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "And then you use it to declare your path operations.",
+                "quote": "And then you use it to declare your path operations.",
+                "source": "tutorial/bigger-applications.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "You can think of APIRouter as a \"mini FastAPI\" class.",
+                "quote": "You can think of APIRouter as a \"mini FastAPI\" class.",
+                "source": "tutorial/bigger-applications.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "You import it and create an \"instance\" the same way you would with the class FastAPI:",
+                "quote": "You import it and create an \"instance\" the same way you would with the class FastAPI:",
+                "source": "tutorial/bigger-applications.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 3766.347,
+            "tokens_in": 890,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 461,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 2054.4582638789666,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "And then you use it to declare your path operations.",
+                "quote": "And then you use it to declare your path operations.",
+                "source": "tutorial/bigger-applications.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "You can think of APIRouter as a \"mini FastAPI\" class.",
+                "quote": "You can think of APIRouter as a \"mini FastAPI\" class.",
+                "source": "tutorial/bigger-applications.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "You import it and create an \"instance\" the same way you would with the class FastAPI:",
+                "quote": "You import it and create an \"instance\" the same way you would with the class FastAPI:",
+                "source": "tutorial/bigger-applications.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 3766.347,
+            "tokens_in": 890,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "And then you use it to declare your path operations.",
+          "quote": "And then you use it to declare your path operations.",
+          "source": "tutorial/bigger-applications.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "You can think of APIRouter as a \"mini FastAPI\" class.",
+          "quote": "You can think of APIRouter as a \"mini FastAPI\" class.",
+          "source": "tutorial/bigger-applications.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "You import it and create an \"instance\" the same way you would with the class FastAPI:",
+          "quote": "You import it and create an \"instance\" the same way you would with the class FastAPI:",
+          "source": "tutorial/bigger-applications.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "release-notes.md",
+            "heading": "Release Notes",
+            "text": "s in APIRouter and FastAPI is now a DefaultPlaceholder used internally to handle and solve default values and overrides. The actual response class inside the DefaultPlaceholder is available at route.responseclass.value. Docs"
+          },
+          {
+            "source": "reference/apirouter.md",
+            "heading": "APIRouter class",
+            "text": "APIRouter class Here's the reference information for the APIRouter class, with all its parameters, attributes and methods. You can import the APIRouter class directly from fastapi: ::: fastapi.APIRouter options: members: - websocket - includerouter - frontend - get - put - post - delete - options - head - patch - trace - onevent"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "heading": "Bigger Applications - Multiple Files { #bigger-applications-multiple-files }",
+            "text": "pendencies, tags, etc. /// tip In this example, the variable is called router, but you can name it however you want. /// We are going to include this APIRouter in the main FastAPI app, but first, let's check the dependencies and another APIRouter. Dependencies { #dependencies } We see that we are going to need some dependencies used in several places of the application. So we put them in their own dependencies module (app/dependencies.py). We will now use a simple dependency to read a custom X-Token header: { ../../docssrc/biggerapplications/app/dependencies.py hl[3,6:8] title[\"app/dependencies.py\"] } /// tip We are using an invented header to simplify this example. But in real cases you will get better results using the integrated [Security utilities](security/index.md). ///"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "heading": "Bigger Applications - Multiple Files { #bigger-applications-multiple-files }",
+            "text": "rt APIRouter { #import-apirouter } You import it and create an \"instance\" the same way you would with the class FastAPI: { ../../docssrc/biggerapplications/app/routers/users.py hl[1,3] title[\"app/routers/users.py\"] } Path operations with APIRouter { #path-operations-with-apirouter } And then you use it to declare your path operations. Use it the same way you would use the FastAPI class: { ../../docssrc/biggerapplications/app/routers/users.py hl[6,11,16] title[\"app/routers/users.py\"] } You can think of APIRouter as a \"mini FastAPI\" class. All the same options are supported. All the same parameters, responses, dependencies, tags, etc. /// tip In this example, the variable is called router, but you can name it however you want. ///"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A7",
+      "question": "How do you set a custom status code for a response?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 2850,
+      "estimated_spend_usd": "0.0003543",
+      "reported_spend_usd": "0.0003543",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 2850,
+        "retrieval_elapsed_ms": 13.772,
+        "finish_reason": "stop",
+        "draft_tokens": 343,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 343,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1690.7955554497203,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "You can declare a parameter of type Response in your path operation function.",
+                "quote": "You can declare a parameter of type Response in your path operation function (as you can do for cookies and headers).",
+                "source": "advanced/response-change-status-code.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "You can also declare the Response parameter in dependencies, and set the status code in them.",
+                "quote": "You can also declare the Response parameter in dependencies, and set the status code in them.",
+                "source": "advanced/response-change-status-code.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "using the default status code 200 (or a custom one if you need)",
+                "quote": "using the default status code 200 (or a custom one if you need)",
+                "source": "advanced/additional-responses.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2834.894,
+            "tokens_in": 990,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 343,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1690.7955554497203,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "You can declare a parameter of type Response in your path operation function.",
+                "quote": "You can declare a parameter of type Response in your path operation function (as you can do for cookies and headers).",
+                "source": "advanced/response-change-status-code.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "You can also declare the Response parameter in dependencies, and set the status code in them.",
+                "quote": "You can also declare the Response parameter in dependencies, and set the status code in them.",
+                "source": "advanced/response-change-status-code.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "using the default status code 200 (or a custom one if you need)",
+                "quote": "using the default status code 200 (or a custom one if you need)",
+                "source": "advanced/additional-responses.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2834.894,
+            "tokens_in": 990,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "You can declare a parameter of type Response in your path operation function.",
+          "quote": "You can declare a parameter of type Response in your path operation function (as you can do for cookies and headers).",
+          "source": "advanced/response-change-status-code.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "You can also declare the Response parameter in dependencies, and set the status code in them.",
+          "quote": "You can also declare the Response parameter in dependencies, and set the status code in them.",
+          "source": "advanced/response-change-status-code.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "using the default status code 200 (or a custom one if you need)",
+          "quote": "using the default status code 200 (or a custom one if you need)",
+          "source": "advanced/additional-responses.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "advanced/additional-responses.md",
+            "heading": "Additional Responses in OpenAPI { #additional-responses-in-openapi }",
+            "text": "so combine response information from multiple places, including the responsemodel, statuscode, and responses parameters. You can declare a responsemodel, using the default status code 200 (or a custom one if you need), and then declare additional information for that same response in responses, directly in the OpenAPI schema. FastAPI will keep the additional information from responses, and combine it with the JSON Schema from your model. For example, you can declare a response with a status code 404 that uses a Pydantic model and has a custom description. And a response with a status code 200 that uses your responsemodel, but includes a custom example: { ../../docssrc/additionalresponses/tutorial003.py hl[20:31] }"
+          },
+          {
+            "source": "advanced/response-change-status-code.md",
+            "heading": "Response - Change Status Code { #response-change-status-code }",
+            "text": "Response - Change Status Code { #response-change-status-code } You probably read before that you can set a default [Response Status Code](../tutorial/response-status-code.md). But in some cases you need to return a different status code than the default. Use case { #use-case } For example, imagine that you want to return an HTTP status code of \"OK\" 200 by default. But if the data didn't exist, you want to create it, and return an HTTP status code of \"CREATED\" 201. But you still want to be able to filter and convert the data you return with a responsemodel. For those cases, you can use a Response parameter. Use a Response parameter { #use-a-response-parameter } You can declare a parameter of type Response in your path operation function (as you can do for cookies and headers)."
+          },
+          {
+            "source": "advanced/response-change-status-code.md",
+            "heading": "Response - Change Status Code { #response-change-status-code }",
+            "text": "d headers), and will put them in the final response that contains the value you returned, filtered by any responsemodel. You can also declare the Response parameter in dependencies, and set the status code in them. But keep in mind that the last one to be set will win."
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "heading": "Handling Errors { #handling-errors }",
+            "text": "that doesn't exist, raise an exception with a status code of 404: { ../../docssrc/handlingerrors/tutorial001.py hl[11] } The resulting response { #the-resulting-response } If the client requests http://example.com/items/foo (an itemid \"foo\"), that client will receive an HTTP status code of 200, and a JSON response of: But if the client requests http://example.com/items/bar (a non-existent itemid \"bar\"), that client will receive an HTTP status code of 404 (the \"not found\" error), and a JSON response of: /// tip When raising an HTTPException, you can pass any value that can be converted to JSON as the parameter detail, not only str. You could pass a dict, a list, etc. They are handled automatically by FastAPI and converted to JSON. /// Add custom headers { #add-custom-headers }"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A8",
+      "question": "What is the difference between Query and Path?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 4189,
+      "estimated_spend_usd": "0.00041235",
+      "reported_spend_usd": "0.00041235",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 3,
+        "quotes_verified": 3,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1691,
+        "elapsed_ms": 4189,
+        "retrieval_elapsed_ms": 13.829,
+        "finish_reason": "stop",
+        "draft_tokens": 434,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 434,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1971.2473051705797,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "All the same processes that apply to path parameters also apply to query parameters.",
+                "quote": "All the same processes that apply to path parameters also apply to query parameters:",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 4174.078,
+            "tokens_in": 1013,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1691,
+            "finish_reason": "stop",
+            "draft_tokens": 434,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5845.179716149926,
+            "predicted_ms": 1971.2473051705797,
+            "latency_overrun": true,
+            "claim_count": 3,
+            "claims": [
+              {
+                "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              },
+              {
+                "sentence": "All the same processes that apply to path parameters also apply to query parameters.",
+                "quote": "All the same processes that apply to path parameters also apply to query parameters:",
+                "source": "tutorial/query-params.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 4174.078,
+            "tokens_in": 1013,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "quote": "The query is the set of key-value pairs that go after the ? in a URL, separated by & characters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "All the same processes that apply to path parameters also apply to query parameters.",
+          "quote": "All the same processes that apply to path parameters also apply to query parameters:",
+          "source": "tutorial/query-params.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "tutorial/query-params.md",
+            "heading": "Query Parameters { #query-parameters }",
+            "text": "Query Parameters { #query-parameters } When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters. { ../../docssrc/queryparams/tutorial001.py hl[9] } The query is the set of key-value pairs that go after the ? in a URL, separated by & characters. For example, in the URL: ...the query parameters are: skip: with a value of 0 limit: with a value of 10 As they are part of the URL, they are \"naturally\" strings. But when you declare them with Python types (in the example above, as int), they are converted to that type and validated against it. All the same processes that apply to path parameters also apply to query parameters:"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "heading": "Body - Multiple Parameters { #body-multiple-parameters }",
+            "text": "Body - Multiple Parameters { #body-multiple-parameters } Now that we have seen how to use Path and Query, let's see more advanced uses of request body declarations. Mix Path, Query and body parameters { #mix-path-query-and-body-parameters } First, of course, you can mix Path, Query and request body parameter declarations freely and FastAPI will know what to do. And you can also declare body parameters as optional, by setting the default to None: { ../../docssrc/bodymultipleparams/tutorial001.py hl[18:20] } /// note Notice that, in this case, the item that would be taken from the body is optional. As it has a None default value. /// Multiple body parameters { #multiple-body-parameters }"
+          },
+          {
+            "source": "tutorial/header-params.md",
+            "heading": "Header Parameters { #header-parameters }",
+            "text": "chnical Details Header is a \"sister\" class of Path, Query and Cookie. It also inherits from the same common Param class. But remember that when you import Query, Path, Header, and others from fastapi, those are actually functions that return special classes. /// /// note To declare headers, you need to use Header, because otherwise the parameters would be interpreted as query parameters. /// Automatic conversion { #automatic-conversion } Header has a little extra functionality on top of what Path, Query and Cookie provide. Most of the standard headers are separated by a \"hyphen\" character, also known as the \"minus symbol\" (-). But a variable like user-agent is invalid in Python."
+          },
+          {
+            "source": "tutorial/query-params-str-validations.md",
+            "heading": "Query Parameters and String Validations { #query-parameters-and-string-validations }",
+            "text": "astAPI that we want it to have additional validation for this value, we want it to have maximum 50 characters. 😎 /// tip Here we are using Query() because this is a query parameter. Later we will see others like Path(), Body(), Header(), and Cookie(), that also accept the same arguments as Query(). /// FastAPI will now: Validate the data making sure that the max length is 50 characters Show a clear error for the client when the data is not valid Document the parameter in the OpenAPI schema path operation (so it will show up in the automatic docs UI) Alternative (old): Query as the default value { #alternative-old-query-as-the-default-value }"
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A9",
+      "question": "How do you add CORS middleware?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "answer",
+      "elapsed_ms": 2038,
+      "estimated_spend_usd": "0.00022455",
+      "reported_spend_usd": "0.00022455",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 1,
+      "counters": {
+        "quotes_claimed": 1,
+        "quotes_verified": 1,
+        "sentences_dropped": 0,
+        "flagged_shown": 0,
+        "repairs_used": 0,
+        "refused": false,
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1692,
+        "elapsed_ms": 2038,
+        "retrieval_elapsed_ms": 13.039,
+        "finish_reason": "stop",
+        "draft_tokens": 126,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 126,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 1022.0259984230552,
+            "latency_overrun": true,
+            "claim_count": 1,
+            "claims": [
+              {
+                "sentence": "You could also use from starlette.middleware.cors import CORSMiddleware.",
+                "quote": "You could also use from starlette.middleware.cors import CORSMiddleware.",
+                "source": "tutorial/cors.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2023.066,
+            "tokens_in": 993,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 126,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 1022.0259984230552,
+            "latency_overrun": true,
+            "claim_count": 1,
+            "claims": [
+              {
+                "sentence": "You could also use from starlette.middleware.cors import CORSMiddleware.",
+                "quote": "You could also use from starlette.middleware.cors import CORSMiddleware.",
+                "source": "tutorial/cors.md",
+                "verdict": {
+                  "ok": true,
+                  "reasons": []
+                }
+              }
+            ],
+            "elapsed_ms": 2023.066,
+            "tokens_in": 993,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "You could also use from starlette.middleware.cors import CORSMiddleware.",
+          "quote": "You could also use from starlette.middleware.cors import CORSMiddleware.",
+          "source": "tutorial/cors.md",
+          "verified": true,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "advanced/middleware.md",
+            "heading": "Advanced Middleware { #advanced-middleware }",
+            "text": "Advanced Middleware { #advanced-middleware } In the main tutorial you read how to add [Custom Middleware](../tutorial/middleware.md) to your application. And then you also read how to handle [CORS with the CORSMiddleware](../tutorial/cors.md). In this section we'll see how to use other middlewares. Adding ASGI middlewares { #adding-asgi-middlewares } As FastAPI is based on Starlette and implements the <abbr title=\"Asynchronous Server Gateway Interface\">ASGI</abbr> specification, you can use any ASGI middleware. A middleware doesn't have to be made for FastAPI or Starlette to work, as long as it follows the ASGI spec. In general, ASGI middlewares are classes that expect to receive an ASGI app as the first argument."
+          },
+          {
+            "source": "tutorial/cors.md",
+            "heading": "CORS (Cross-Origin Resource Sharing) { #cors-cross-origin-resource-sharing }",
+            "text": "ropriate CORS headers, and either a 200 or 400 response for informational purposes. Simple requests { #simple-requests } Any request with an Origin header. In this case the middleware will pass the request through as normal, but will include appropriate CORS headers on the response. More info { #more-info } For more info about <abbr title=\"Cross-Origin Resource Sharing\">CORS</abbr>, check the [Mozilla CORS documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). /// note | Technical Details You could also use from starlette.middleware.cors import CORSMiddleware. FastAPI provides several middlewares in fastapi.middleware just as a convenience for you, the developer. But most of the available middlewares come directly from Starlette. ///"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "heading": "Middleware { #middleware }",
+            "text": "he response generated by the corresponding path operation. You can then further modify the response before returning it. { ../../docssrc/middleware/tutorial001.py hl[8:9,11,14] } /// tip Keep in mind that custom proprietary headers can be added [using the X- prefix](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations ([CORS (Cross-Origin Resource Sharing)](cors.md)) using the parameter exposeheaders documented in [Starlette's CORS docs](https://starlette.dev/middleware/#corsmiddleware). /// /// note | Technical Details You could also use from starlette.requests import Request."
+          },
+          {
+            "source": "advanced/response-headers.md",
+            "heading": "Response Headers { #response-headers }",
+            "text": "ustom proprietary headers can be added [using the X- prefix](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations (read more in [CORS (Cross-Origin Resource Sharing)](../tutorial/cors.md)), using the parameter exposeheaders documented in [Starlette's CORS docs](https://starlette.dev/middleware/#corsmiddleware)."
+          }
+        ]
+      ],
+      "refusal_spans": null
+    },
+    {
+      "id": "A10",
+      "question": "What is the lifespan parameter used for?",
+      "bucket": "A",
+      "expected": {
+        "2000": [
+          "answer"
+        ],
+        "3900": [
+          "answer"
+        ],
+        "5900": [
+          "answer"
+        ]
+      },
+      "budget_ms": 5900,
+      "status": "completed",
+      "stop_reason": null,
+      "verdict": "refuse",
+      "elapsed_ms": 4299,
+      "estimated_spend_usd": "0.00049365",
+      "reported_spend_usd": "0.00049365",
+      "projected_failed_spend_usd": "0",
+      "spend_unknown": false,
+      "provider_calls": 2,
+      "counters": {
+        "quotes_claimed": 1,
+        "quotes_verified": 0,
+        "sentences_dropped": 1,
+        "flagged_shown": 0,
+        "repairs_used": 1,
+        "refused": true,
+        "refusal_reason": "no_verified_claims",
+        "level": "L1",
+        "level_ceiling": 1696,
+        "max_tokens": 1692,
+        "elapsed_ms": 4299,
+        "retrieval_elapsed_ms": 13.622,
+        "finish_reason": "stop",
+        "draft_tokens": 139,
+        "json_parsed": true,
+        "attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 139,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 1062.0905340974637,
+            "latency_overrun": true,
+            "claim_count": 1,
+            "claims": [
+              {
+                "sentence": "The \"lifespan\" parameter lets requests share a value from startup until shutdown.",
+                "quote": "\"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies).",
+                "source": "tutorial/dependencies/dependencies-with-yield.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              }
+            ],
+            "elapsed_ms": 1936.365,
+            "tokens_in": 989,
+            "level": "L1"
+          },
+          {
+            "kind": "claim_repair",
+            "max_tokens": 1062,
+            "finish_reason": "stop",
+            "draft_tokens": 206,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 3906.6725669804678,
+            "predicted_ms": 1268.576987188646,
+            "latency_overrun": true,
+            "claim_count": 1,
+            "claims": [
+              {
+                "sentence": "The \"lifespan\" parameter lets requests share a value from startup until shutdown.",
+                "quote": "\"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies).",
+                "source": "tutorial/dependencies/dependencies-with-yield.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              }
+            ],
+            "elapsed_ms": 2338.46,
+            "tokens_in": 922,
+            "level": "L1"
+          }
+        ],
+        "draft_attempts": [
+          {
+            "kind": "draft",
+            "max_tokens": 1692,
+            "finish_reason": "stop",
+            "draft_tokens": 139,
+            "json_parsed": true,
+            "predicted_ms_at_cap": 5848.261603509496,
+            "predicted_ms": 1062.0905340974637,
+            "latency_overrun": true,
+            "claim_count": 1,
+            "claims": [
+              {
+                "sentence": "The \"lifespan\" parameter lets requests share a value from startup until shutdown.",
+                "quote": "\"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies).",
+                "source": "tutorial/dependencies/dependencies-with-yield.md",
+                "verdict": {
+                  "ok": false,
+                  "reasons": [
+                    "missing_content"
+                  ]
+                }
+              }
+            ],
+            "elapsed_ms": 1936.365,
+            "tokens_in": 989,
+            "level": "L1"
+          }
+        ]
+      },
+      "displayed_claims": [
+        {
+          "sentence": "the corpus does not support an answer",
+          "quote": "",
+          "source": "",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Async Tests { #async-tests }",
+          "quote": "en using the TestClient. /// Then we can create an AsyncClient with the app, and send async requests to it, using await. { ../../docssrc/asynctests/appa/testmain.py hl[9:12] } This is the equivalent to: ...that we used to make our requests with the TestClient. /// tip Note that we're using async/await with the new AsyncClient - the request is asynchronous. /// /// warning If your app needs startup and shutdown to run, use async with LifespanManager(app) as manager around the AsyncClient block. Pass ASGITransport(app=manager.app) to the client so requests can use the resources created at startup. See the [asgi-lifespan testing example](https://github.com/florimondmanca/asgi-lifespan#sending-lifespan-events-for-testing). ///",
+          "source": "advanced/async-tests.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Lifespan Dependencies { #lifespan-dependencies }",
+          "quote": "code before yield makes the model available to /predict. The code after yield clears the models when the app shuts down. To convert this example to a lifespan dependency, remove @asynccontextmanager and the unused app parameter. Then register the function as an [application dependency](#run-a-dependency-for-the-whole-application). Alternative Events (deprecated) { #alternative-events-deprecated } The @app.onevent(\"startup\") and @app.onevent(\"shutdown\") decorators are deprecated. To move setup and cleanup from two event handlers into one lifespan dependency, put setup before yield and cleanup after it. If you pass a lifespan handler to FastAPI(), FastAPI skips the deprecated event handlers. Technical Details { #technical-details }",
+          "source": "advanced/lifespan.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        },
+        {
+          "sentence": "Dependencies with yield { #dependencies-with-yield }",
+          "quote": "onse is sent. { ../../docssrc/dependencies/tutorial008e.py hl[12,16] } Depends() receives a scope parameter that can be: \"function\": start the dependency before the path operation function that handles the request, end the dependency after the path operation function ends, but before the response is sent back to the client. So, the dependency function will be executed around the path operation function. \"request\": start the dependency before the path operation function that handles the request (similar to when using \"function\"), but end after the response is sent back to the client. So, the dependency function will be executed around the request and response cycle. \"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies).",
+          "source": "tutorial/dependencies/dependencies-with-yield.md",
+          "verified": false,
+          "repaired": false,
+          "flagged": false,
+          "reasons": []
+        }
+      ],
+      "retrieved_spans_by_attempt": [
+        [
+          {
+            "source": "advanced/async-tests.md",
+            "heading": "Async Tests { #async-tests }",
+            "text": "en using the TestClient. /// Then we can create an AsyncClient with the app, and send async requests to it, using await. { ../../docssrc/asynctests/appa/testmain.py hl[9:12] } This is the equivalent to: ...that we used to make our requests with the TestClient. /// tip Note that we're using async/await with the new AsyncClient - the request is asynchronous. /// /// warning If your app needs startup and shutdown to run, use async with LifespanManager(app) as manager around the AsyncClient block. Pass ASGITransport(app=manager.app) to the client so requests can use the resources created at startup. See the [asgi-lifespan testing example](https://github.com/florimondmanca/asgi-lifespan#sending-lifespan-events-for-testing). ///"
+          },
+          {
+            "source": "advanced/lifespan.md",
+            "heading": "Lifespan Dependencies { #lifespan-dependencies }",
+            "text": "code before yield makes the model available to /predict. The code after yield clears the models when the app shuts down. To convert this example to a lifespan dependency, remove @asynccontextmanager and the unused app parameter. Then register the function as an [application dependency](#run-a-dependency-for-the-whole-application). Alternative Events (deprecated) { #alternative-events-deprecated } The @app.onevent(\"startup\") and @app.onevent(\"shutdown\") decorators are deprecated. To move setup and cleanup from two event handlers into one lifespan dependency, put setup before yield and cleanup after it. If you pass a lifespan handler to FastAPI(), FastAPI skips the deprecated event handlers. Technical Details { #technical-details }"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "heading": "Dependencies with yield { #dependencies-with-yield }",
+            "text": "onse is sent. { ../../docssrc/dependencies/tutorial008e.py hl[12,16] } Depends() receives a scope parameter that can be: \"function\": start the dependency before the path operation function that handles the request, end the dependency after the path operation function ends, but before the response is sent back to the client. So, the dependency function will be executed around the path operation function. \"request\": start the dependency before the path operation function that handles the request (similar to when using \"function\"), but end after the response is sent back to the client. So, the dependency function will be executed around the request and response cycle. \"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies)."
+          },
+          {
+            "source": "advanced/lifespan.md",
+            "heading": "Lifespan Dependencies { #lifespan-dependencies }",
+            "text": "s a lifespan handler to FastAPI(), FastAPI skips the deprecated event handlers. Technical Details { #technical-details } Application startup and shutdown are part of the [ASGI Lifespan Protocol](https://asgi.readthedocs.io/en/latest/specs/lifespan.html). You can also read more about [lifespan handlers in Starlette](https://starlette.dev/lifespan/)."
+          }
+        ],
+        [
+          {
+            "source": "advanced/async-tests.md",
+            "heading": "Async Tests { #async-tests }",
+            "text": "en using the TestClient. /// Then we can create an AsyncClient with the app, and send async requests to it, using await. { ../../docssrc/asynctests/appa/testmain.py hl[9:12] } This is the equivalent to: ...that we used to make our requests with the TestClient. /// tip Note that we're using async/await with the new AsyncClient - the request is asynchronous. /// /// warning If your app needs startup and shutdown to run, use async with LifespanManager(app) as manager around the AsyncClient block. Pass ASGITransport(app=manager.app) to the client so requests can use the resources created at startup. See the [asgi-lifespan testing example](https://github.com/florimondmanca/asgi-lifespan#sending-lifespan-events-for-testing). ///"
+          },
+          {
+            "source": "advanced/lifespan.md",
+            "heading": "Lifespan Dependencies { #lifespan-dependencies }",
+            "text": "code before yield makes the model available to /predict. The code after yield clears the models when the app shuts down. To convert this example to a lifespan dependency, remove @asynccontextmanager and the unused app parameter. Then register the function as an [application dependency](#run-a-dependency-for-the-whole-application). Alternative Events (deprecated) { #alternative-events-deprecated } The @app.onevent(\"startup\") and @app.onevent(\"shutdown\") decorators are deprecated. To move setup and cleanup from two event handlers into one lifespan dependency, put setup before yield and cleanup after it. If you pass a lifespan handler to FastAPI(), FastAPI skips the deprecated event handlers. Technical Details { #technical-details }"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "heading": "Dependencies with yield { #dependencies-with-yield }",
+            "text": "onse is sent. { ../../docssrc/dependencies/tutorial008e.py hl[12,16] } Depends() receives a scope parameter that can be: \"function\": start the dependency before the path operation function that handles the request, end the dependency after the path operation function ends, but before the response is sent back to the client. So, the dependency function will be executed around the path operation function. \"request\": start the dependency before the path operation function that handles the request (similar to when using \"function\"), but end after the response is sent back to the client. So, the dependency function will be executed around the request and response cycle. \"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies)."
+          }
+        ]
+      ],
+      "refusal_spans": [
+        {
+          "source": "advanced/async-tests.md",
+          "heading": "Async Tests { #async-tests }",
+          "text": "en using the TestClient. /// Then we can create an AsyncClient with the app, and send async requests to it, using await. { ../../docssrc/asynctests/appa/testmain.py hl[9:12] } This is the equivalent to: ...that we used to make our requests with the TestClient. /// tip Note that we're using async/await with the new AsyncClient - the request is asynchronous. /// /// warning If your app needs startup and shutdown to run, use async with LifespanManager(app) as manager around the AsyncClient block. Pass ASGITransport(app=manager.app) to the client so requests can use the resources created at startup. See the [asgi-lifespan testing example](https://github.com/florimondmanca/asgi-lifespan#sending-lifespan-events-for-testing). ///"
+        },
+        {
+          "source": "advanced/lifespan.md",
+          "heading": "Lifespan Dependencies { #lifespan-dependencies }",
+          "text": "code before yield makes the model available to /predict. The code after yield clears the models when the app shuts down. To convert this example to a lifespan dependency, remove @asynccontextmanager and the unused app parameter. Then register the function as an [application dependency](#run-a-dependency-for-the-whole-application). Alternative Events (deprecated) { #alternative-events-deprecated } The @app.onevent(\"startup\") and @app.onevent(\"shutdown\") decorators are deprecated. To move setup and cleanup from two event handlers into one lifespan dependency, put setup before yield and cleanup after it. If you pass a lifespan handler to FastAPI(), FastAPI skips the deprecated event handlers. Technical Details { #technical-details }"
+        },
+        {
+          "source": "tutorial/dependencies/dependencies-with-yield.md",
+          "heading": "Dependencies with yield { #dependencies-with-yield }",
+          "text": "onse is sent. { ../../docssrc/dependencies/tutorial008e.py hl[12,16] } Depends() receives a scope parameter that can be: \"function\": start the dependency before the path operation function that handles the request, end the dependency after the path operation function ends, but before the response is sent back to the client. So, the dependency function will be executed around the path operation function. \"request\": start the dependency before the path operation function that handles the request (similar to when using \"function\"), but end after the response is sent back to the client. So, the dependency function will be executed around the request and response cycle. \"lifespan\" lets requests share a value from startup until shutdown, as in the section about [Lifespan dependencies](#lifespan-dependencies)."
+        }
+      ]
+    }
+  ],
+  "status": "finished",
+  "stop_reason": null,
+  "known_estimated_spend_usd": "0.00387225",
+  "projected_failed_spend_usd": "0",
+  "cumulative_estimated_spend_usd": "0.00387225"
+}

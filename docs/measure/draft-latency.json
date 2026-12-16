@@ -1,0 +1,11 @@
+{
+  "comment": "18 non-streaming draft calls through qr.smoke, six runs of three questions, --budget-ms 5000, openai/gpt-oss-120b with extra_json reasoning_effort low, recorded 2026-12-16",
+  "command": ".venv\\Scripts\\python -m qr.smoke --questions 3 --budget-ms 5000   (run six times)",
+  "recorded_at": "2026-12-16",
+  "model": "openai/gpt-oss-120b",
+  "streaming": false,
+  "cap": 260,
+  "kind": "draft",
+  "percentile_rule": "nearest rank: sorted(samples)[ceil(0.95 * n) - 1]",
+  "samples_ms": [1459, 1684, 1621, 1542, 1415, 1400, 1427, 1101, 1912, 1653, 1309, 1503, 1343, 1105, 1607, 1428, 1389, 1206]
+}

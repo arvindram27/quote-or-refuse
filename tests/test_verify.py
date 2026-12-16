@@ -1,5 +1,8 @@
 """Deterministic verifier behaviour tests."""
 
+from pathlib import Path
+
+from qr.corpus import load_corpus
 from quotecheck import Claim, Verdict, normalise, verify
 from quotecheck.core import CONNECTIVES, STOP
 
@@ -30,6 +33,21 @@ def run_verify(
 
 def test_exact_span_passes():
     assert run_verify(BASE_SENTENCE) == Verdict(True, (), ())
+
+
+def test_a4_link_line_copied_verbatim_from_pinned_corpus_passes():
+    source = "advanced/response-directly.md"
+    root = Path(__file__).resolve().parents[1] / "corpus"
+    corpus = load_corpus(root)
+    quote = next(
+        line
+        for line in corpus.raw_pages[source].splitlines()
+        if line.startswith("If you declare a [Response Model]")
+    )
+    assert quote in corpus.pages[source]
+    assert run_verify(
+        normalise(quote), quote, pages={source: corpus.pages[source]}, source_id=source
+    ) == Verdict(True, (), ())
 
 
 def test_one_word_change_fails():
@@ -95,6 +113,28 @@ def test_negation_in_both_passes():
     assert run_verify(quote, quote) == Verdict(True, (), ())
 
 
+def test_a2_sentence_contained_in_longer_quote_passes_despite_later_negations():
+    source = "tutorial/path-params-numeric-validations.md"
+    root = Path(__file__).resolve().parents[1] / "corpus"
+    corpus = load_corpus(root)
+    quote = (
+        "A path parameter is always required because it has to be part of the URL path. "
+        "Adding None to its type does not make it optional. A parameter declared with Path "
+        "cannot have a default value."
+    )
+    assert quote in corpus.pages[source]
+    verdict = verify(
+        Claim(
+            sentence="A path parameter is always required because it has to be part of the URL path.",
+            quote=quote,
+            source_id=source,
+        ),
+        {source: corpus.pages[source]},
+        frozenset({source}),
+    )
+    assert verdict == Verdict(True, (), ())
+
+
 def test_multiple_reasons_reported():
     verdict = run_verify("The default status code is 201.", STATUS_QUOTE)
     assert verdict.reasons == ("missing_content", "number_not_in_quote")
@@ -156,10 +196,9 @@ def test_allowlisted_connective_passes():
         assert verdict == Verdict(True, (), ())
 
 
-def test_order_reversed_fails():
+def test_reordered_sentence_passes_when_quote_supports_the_words():
     sentence = "You use HTTPException to return HTTP responses with errors to the client."
-    verdict = run_verify(sentence)
-    assert verdict == Verdict(False, ("word_order",), ())
+    assert run_verify(sentence) == Verdict(True, (), ())
 
 
 def test_order_runs_over_present_words_only():

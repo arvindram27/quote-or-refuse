@@ -5,6 +5,7 @@ import itertools
 import json
 import math
 import os
+import shlex
 import time
 import urllib.error
 import urllib.request
@@ -60,8 +61,22 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def provider_key():
     key = os.environ.get("NEBIUS_API_KEY", "").strip()
+    if not key:
+        dotenv = Path(__file__).resolve().parents[1] / ".env"
+        try:
+            lines = dotenv.read_text(encoding="utf-8-sig").splitlines()
+        except FileNotFoundError:
+            lines = []
+        for line in lines:
+            name, sep, value = line.strip().removeprefix("export ").partition("=")
+            if sep and name.strip() == "NEBIUS_API_KEY":
+                try:
+                    parts = shlex.split(value, comments=True)
+                except ValueError:
+                    parts = []
+                key = parts[0].strip() if len(parts) == 1 else ""
     if not key or any(not 33 <= ord(char) <= 126 for char in key):
-        raise ValueError("A valid NEBIUS_API_KEY must be exported.")
+        raise ValueError("Set a valid NEBIUS_API_KEY in the environment or the repo-root .env.")
     return key
 
 
