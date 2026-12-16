@@ -1,7 +1,9 @@
 .venv/
 __pycache__/
 .env
-/docs/models.json
-/docs/latency_baseline.json
+.env.*
+!.env.example
+/docs/**/*.json
+*.egg-info/
 .qr-empty-*/
 .venv-pkg/
